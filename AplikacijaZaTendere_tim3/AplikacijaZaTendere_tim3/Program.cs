@@ -1,381 +1,409 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using AplikacijaZaTendere_tim3.Models;
+using AplikacijaZaTendere_tim3.Managers;
+using AplikacijaZaTendere_tim3.Services;
 
-namespace AplikacijaZaTender_tim3
+namespace AplikacijaZaTendere_tim3
 {
-    public class Tender
-    {
-        public int ID { get; set; }
-        public string Naziv { get; set; }
-        public string Opis { get; set; }
-        public DateTime DatumObjave { get; set; }
-        public DateTime RokPrijave { get; set; }
-        public DateTime DatumZavrsetka { get; set; }
-        public string Kategorija { get; set; }
-        public decimal ProcijenjenaVrijednost { get; set; }
-    }
-
-    public class Ponuda
-    {
-        public int ID { get; set; }
-        public int TenderID { get; set; }
-        public string Ponudjac { get; set; }
-        public decimal Iznos { get; set; }
-        public DateTime DatumPredaje { get; set; }
-    }
-
     class Program
     {
-        static List<Tender> tenders = new List<Tender>();
-        static List<Ponuda> ponude = new List<Ponuda>();
-        static int tenderIDCounter = 1;
-        static int ponudaIDCounter = 1;
-
         static void Main(string[] args)
         {
-            while (true)
+            // Inicijalizacija managera i servisa
+            TenderManager tenderManager = new TenderManager();
+            PonudaManager ponudaManager = new PonudaManager();
+            IzvjestajService izvjestajService = new IzvjestajService(tenderManager);
+
+            bool kraj = false;
+            while (!kraj)
             {
                 Console.Clear();
-                Console.WriteLine("Odaberite aktera:");
+                Console.WriteLine("===== GLAVNI MENI =====");
                 Console.WriteLine("1. Administrator");
                 Console.WriteLine("2. Ponuđač");
                 Console.WriteLine("3. Zaposlenik institucije");
                 Console.WriteLine("0. Izlaz");
-                Console.Write("Vaš odabir: ");
-                string choice = Console.ReadLine();
+                Console.Write("Odabir: ");
+                string izbor = Console.ReadLine();
 
-                switch (choice)
+                switch (izbor)
                 {
-                    case "1": AdministratorMenu(); break;
-                    case "2": PonudjacMenu(); break;
-                    case "3": ZaposlenikMenu(); break;
-                    case "0": return;
-                    default: Console.WriteLine("Nevažeći odabir."); Console.ReadLine(); break;
-                }
-            }
-        }
-
-        static void AdministratorMenu()
-        {
-            while (true)
-            {
-                Console.Clear();
-                Console.WriteLine("ADMINISTRATOR - Odaberite opciju:");
-                Console.WriteLine("1. Upravljanje tenderima");
-                Console.WriteLine("2. Pregled ponuda");
-                Console.WriteLine("3. Generisanje izvještaja");
-                Console.WriteLine("0. Povratak");
-                Console.Write("Vaš odabir: ");
-                string choice = Console.ReadLine();
-
-                switch (choice)
-                {
-                    case "1": TenderCRUD(); break;
-                    case "2": PregledPonuda(); break;
-                    case "3": GenerisanjeIzvjestaja(); break;
-                    case "0": return;
-                    default: Console.WriteLine("Nevažeći odabir."); Console.ReadLine(); break;
-                }
-            }
-        }
-
-        static void PonudjacMenu()
-        {
-            while (true)
-            {
-                Console.Clear();
-                Console.WriteLine("PONUĐAČ - Odaberite opciju:");
-                Console.WriteLine("1. Predaja ponude");
-                Console.WriteLine("2. Pretraga i filtriranje tendera");
-                Console.WriteLine("0. Povratak");
-                Console.Write("Vaš odabir: ");
-                string choice = Console.ReadLine();
-
-                switch (choice)
-                {
-                    case "1": PredajaPonude(); break;
-                    case "2": PretragaTendera(); break;
-                    case "0": return;
-                    default: Console.WriteLine("Nevažeći odabir."); Console.ReadLine(); break;
-                }
-            }
-        }
-
-        static void ZaposlenikMenu()
-        {
-            while (true)
-            {
-                Console.Clear();
-                Console.WriteLine("ZAPOSLENIK - Odaberite opciju:");
-                Console.WriteLine("1. Pretraga i filtriranje tendera");
-                Console.WriteLine("2. Pomoc u izvještajima");
-                Console.WriteLine("0. Povratak");
-                Console.Write("Vaš odabir: ");
-                string choice = Console.ReadLine();
-
-                switch (choice)
-                {
-                    case "1": PretragaTendera(); break;
-                    case "2": GenerisanjeIzvjestaja(); break;
-                    case "0": return;
-                    default: Console.WriteLine("Nevažeći odabir."); Console.ReadLine(); break;
-                }
-            }
-        }
-
-        static void TenderCRUD()
-        {
-            while (true)
-            {
-                Console.Clear();
-                Console.WriteLine("UPRAVLJANJE TENDERIMA:");
-                Console.WriteLine("1. Kreiraj tender");
-                Console.WriteLine("2. Pregled tendera");
-                Console.WriteLine("3. Izmijeni tender");
-                Console.WriteLine("4. Obriši tender");
-                Console.WriteLine("0. Povratak");
-                Console.Write("Vaš odabir: ");
-                string choice = Console.ReadLine();
-
-                switch (choice)
-                {
-                    case "1": KreirajTender(); break;
-                    case "2": PregledTender(); break;
-                    case "3": IzmijeniTender(); break;
-                    case "4": ObrisiTender(); break;
-                    case "0": return;
-                    default: Console.WriteLine("Nevažeći odabir."); Console.ReadLine(); break;
-                }
-            }
-        }
-
-        static void KreirajTender()
-        {
-            Console.Clear();
-            Tender t = new Tender();
-            t.ID = tenderIDCounter++;
-
-            Console.Write("Naziv: ");
-            t.Naziv = Console.ReadLine();
-
-            Console.Write("Opis: ");
-            t.Opis = Console.ReadLine();
-
-            // Datum objave je automatski
-            t.DatumObjave = DateTime.Now;
-            Console.WriteLine($"Datum objave: {t.DatumObjave:yyyy-MM-dd}");
-
-            // Rok prijave mora biti u budućnosti
-            t.RokPrijave = UnesiRokPrijave();
-
-            // Datum završetka mora biti poslije roka prijave
-            t.DatumZavrsetka = UnesiDatumZavrsetka(t.RokPrijave);
-
-            Console.Write("Kategorija: ");
-            t.Kategorija = Console.ReadLine();
-
-            decimal vrijednost;
-            while (true)
-            {
-                Console.Write("Procijenjena vrijednost: ");
-                if (decimal.TryParse(Console.ReadLine(), out vrijednost) && vrijednost > 0)
-                    break;
-                else
-                    Console.WriteLine("Vrijednost mora biti pozitivan broj.");
-            }
-            t.ProcijenjenaVrijednost = vrijednost;
-
-            if (tenders.Any(x => x.Naziv == t.Naziv))
-            {
-                Console.WriteLine("Tender sa tim nazivom već postoji!");
-            }
-            else
-            {
-                tenders.Add(t);
-                Console.WriteLine("Tender kreiran.");
-            }
-            Console.ReadLine();
-        }
-
-        static DateTime UnesiRokPrijave()
-        {
-            DateTime rok;
-            while (true)
-            {
-                Console.Write("Unesite rok prijave (yyyy-MM-dd): ");
-                if (DateTime.TryParse(Console.ReadLine(), out rok))
-                {
-                    if (rok <= DateTime.Now)
-                        Console.WriteLine("Rok prijave ne smije biti u prošlosti. Pokušajte ponovo.");
-                    else break;
-                }
-                else Console.WriteLine("Neispravan format datuma.");
-            }
-            return rok;
-        }
-
-        static DateTime UnesiDatumZavrsetka(DateTime rokPrijave)
-        {
-            DateTime datum;
-            while (true)
-            {
-                Console.Write("Unesite datum završetka tendera (yyyy-MM-dd): ");
-                if (DateTime.TryParse(Console.ReadLine(), out datum))
-                {
-                    if (datum <= rokPrijave)
-                        Console.WriteLine("Datum završetka mora biti nakon roka prijave. Pokušajte ponovo.");
-                    else break;
-                }
-                else Console.WriteLine("Neispravan format datuma.");
-            }
-            return datum;
-        }
-
-        static void PregledTender()
-        {
-            Console.Clear();
-            Console.WriteLine("Svi tendere:");
-            foreach (var t in tenders)
-            {
-                Console.WriteLine($"{t.ID} - {t.Naziv}, {t.Kategorija}, {t.DatumObjave:yyyy-MM-dd} - {t.RokPrijave:yyyy-MM-dd}, {t.ProcijenjenaVrijednost} KM");
-            }
-            Console.ReadLine();
-        }
-
-        static void IzmijeniTender()
-        {
-            PregledTender();
-            Console.Write("Unesite ID tendera za izmjenu: ");
-            if (!int.TryParse(Console.ReadLine(), out int id)) return;
-            Tender t = tenders.FirstOrDefault(x => x.ID == id);
-            if (t != null)
-            {
-                Console.Write("Novi naziv: ");
-                t.Naziv = Console.ReadLine();
-                Console.Write("Novi opis: ");
-                t.Opis = Console.ReadLine();
-
-                // Datum objave ostaje isti, samo se prikazuje
-                Console.WriteLine($"Datum objave (ostaje isti): {t.DatumObjave:yyyy-MM-dd}");
-
-                t.RokPrijave = UnesiRokPrijave();
-                t.DatumZavrsetka = UnesiDatumZavrsetka(t.RokPrijave);
-
-                Console.Write("Nova kategorija: ");
-                t.Kategorija = Console.ReadLine();
-
-                decimal vrijednost;
-                while (true)
-                {
-                    Console.Write("Nova procijenjena vrijednost: ");
-                    if (decimal.TryParse(Console.ReadLine(), out vrijednost) && vrijednost > 0)
+                    case "1":
+                        AdministratorMenu(tenderManager, ponudaManager, izvjestajService);
                         break;
-                    else Console.WriteLine("Vrijednost mora biti pozitivan broj.");
+                    case "2":
+                        PonudjacMenu(tenderManager, ponudaManager);
+                        break;
+                    case "3":
+                        ZaposlenikMenu(tenderManager, izvjestajService, ponudaManager);
+                        break;
+                    case "0":
+                        kraj = true;
+                        break;
+                    default:
+                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.ReadLine();
+                        break;
                 }
-                t.ProcijenjenaVrijednost = vrijednost;
-
-                Console.WriteLine("Tender izmijenjen.");
             }
-            else Console.WriteLine("Tender ne postoji.");
-            Console.ReadLine();
         }
 
-        static void ObrisiTender()
+        // ==================== ADMINISTRATOR MENU ====================
+        static void AdministratorMenu(TenderManager tenderManager, PonudaManager ponudaManager, IzvjestajService izvjestajService)
         {
-            PregledTender();
-            Console.Write("Unesite ID tendera za brisanje: ");
-            if (!int.TryParse(Console.ReadLine(), out int id)) return;
-            Tender t = tenders.FirstOrDefault(x => x.ID == id);
-            if (t != null)
+            while (true)
             {
-                tenders.Remove(t);
-                Console.WriteLine("Tender obrisan.");
+                Console.Clear();
+                Console.WriteLine("=== ADMINISTRATOR ===");
+                Console.WriteLine("1. Upravljanje tenderima");
+                Console.WriteLine("2. Pregled ponuda (sortirano)");
+                Console.WriteLine("3. Generisanje izvještaja");
+                Console.WriteLine("0. Nazad");
+                Console.Write("Odabir: ");
+                string izbor = Console.ReadLine();
+
+                switch (izbor)
+                {
+                    case "1":
+                        UpravljanjeTenderima(tenderManager);
+                        break;
+                    case "2":
+                        SortirajPonude(ponudaManager);
+                        break;
+                    case "3":
+                        izvjestajService.GenerisiIzvjestaj();
+                        Console.ReadLine();
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.ReadLine();
+                        break;
+                }
             }
-            else Console.WriteLine("Tender ne postoji.");
+        }
+
+        // ==================== PONUĐAČ MENU ====================
+        static void PonudjacMenu(TenderManager tenderManager, PonudaManager ponudaManager)
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("=== PONUĐAČ ===");
+                Console.WriteLine("1. Predaj ponudu");
+                Console.WriteLine("2. Pregled tendera (sortirano)");
+                Console.WriteLine("3. Pregled tendera (nesortirano)");
+                Console.WriteLine("4.Izmijeni ponudu");
+                Console.WriteLine("0. Nazad");
+                Console.Write("Odabir: ");
+                string izbor = Console.ReadLine();
+
+                switch (izbor)
+                {
+                    case "1":
+                        PredajaPonude(tenderManager, ponudaManager);
+                        break;
+                    case "2":
+                        SortirajTendere(tenderManager);
+                        break;
+                    case "3":
+                        tenderManager.PrikaziSveTendere();
+                        Console.ReadLine();
+                        break;
+
+                    case "4":
+                        Console.Write("Unesite svoje ime (ponuđač): ");
+                        string imePonudjaca = Console.ReadLine();
+
+                        var ponude = ponudaManager.PregledPonudaZaPonudjaca(imePonudjaca);
+                        if (ponude.Count == 0)
+                        {
+                            Console.WriteLine("Nemate nijednu ponudu.");
+                            Console.ReadLine();
+                            break;
+                        }
+
+                        Console.WriteLine("Vaše ponude:");
+                        foreach (var p in ponude)
+                            Console.WriteLine($"ID: {p.Id}, TenderID: {p.TenderId}, Iznos: {p.Iznos}, Datum: {p.DatumPredaje}");
+
+                        Console.Write("Unesite ID ponude koju želite izmijeniti: ");
+                        if (int.TryParse(Console.ReadLine(), out int idIzmjena))
+                        {
+                            // 🔍 Provjera da li postoji ponuda s tim ID-jem
+                            var ponudaZaIzmjenu = ponude.FirstOrDefault(p => p.Id == idIzmjena);
+                            if (ponudaZaIzmjenu == null)
+                            {
+                                Console.WriteLine("❌ Ponuda s tim ID-jem ne postoji!");
+                                Console.ReadLine();
+                                break; // ⛔ odmah prekid
+                            }
+
+                            Console.Write("Novi iznos: ");
+                            if (decimal.TryParse(Console.ReadLine(), out decimal noviIznos))
+                            {
+                                try
+                                {
+                                    var nova = new Ponuda { Id = idIzmjena, Iznos = noviIznos };
+                                    ponudaManager.IzmijeniPonudu(nova, imePonudjaca);
+                                    Console.WriteLine("✅ Ponuda uspješno izmijenjena!");
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine($"❌ Greška: {ex.Message}");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("❌ Pogrešan unos iznosa!");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("❌ Pogrešan unos ID-a!");
+                        }
+
+                        Console.ReadLine();
+                        break;
+
+
+                    case "0":
+                        return;
+                    default:
+                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.ReadLine();
+                        break;
+                }
+            }
+        }
+
+        // ==================== ZAPOSLENIK MENU ====================
+        static void ZaposlenikMenu(TenderManager tenderManager, IzvjestajService izvjestajService, PonudaManager ponudaManager)
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("=== ZAPOSLENIK ===");
+                Console.WriteLine("1. Pretraga tendera po nazivu");
+                Console.WriteLine("2. Generisanje izvještaja");
+                Console.WriteLine("3. Pregled ponuda");
+                Console.WriteLine("4. Napredna pretraga tendera");
+                Console.WriteLine("0. Nazad");
+                Console.Write("Odabir: ");
+                string izbor = Console.ReadLine();
+
+                switch (izbor)
+                {
+                    case "1":
+                        Console.Write("Unesite pojam za pretragu: ");
+                        string naziv = Console.ReadLine();
+                        var rezultati = tenderManager.PretraziTenderPoNazivu(naziv);
+                        foreach (var t in rezultati)
+                            Console.WriteLine($"{t.Id} - {t.Naziv}, {t.Kategorija}, Vrijednost: {t.ProcijenjenaVrijednost:C}");
+                        Console.ReadLine();
+                        break;
+                    case "2":
+                        izvjestajService.GenerisiIzvjestaj();
+                        Console.ReadLine();
+                        break;
+                    case "3":
+                        SortirajPonude(ponudaManager);
+                        break;
+                    case "4":
+                        NaprednaPretragaTenderi(tenderManager);
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.ReadLine();
+                        break;
+                }
+            }
+        }
+
+        // ==================== NAPREDNA PRETRAGA TENDERA ====================
+        static void NaprednaPretragaTenderi(TenderManager tenderManager)
+        {
+            Console.Clear();
+            Console.WriteLine("=== Napredna pretraga tendera ===");
+
+            Console.Write("Naziv (Enter za preskočiti): ");
+            string naziv = Console.ReadLine();
+
+            Console.Write("Kategorija (Enter za preskočiti): ");
+            string kategorija = Console.ReadLine();
+
+            Console.Write("Minimalna vrijednost (Enter za preskočiti): ");
+            string minV = Console.ReadLine();
+            decimal? minVrijednost = decimal.TryParse(minV, out var mv) ? mv : null;
+
+            Console.Write("Maksimalna vrijednost (Enter za preskočiti): ");
+            string maxV = Console.ReadLine();
+            decimal? maxVrijednost = decimal.TryParse(maxV, out var mxv) ? mxv : null;
+
+            Console.Write("Status (aktivan / zavrsen / u toku / Enter za sve): ");
+            string status = Console.ReadLine();
+
+            var rezultat = tenderManager.NaprednaPretraga(
+                naziv: naziv,
+                kategorija: kategorija,
+                minVrijednost: minVrijednost,
+                maxVrijednost: maxVrijednost,
+                status: status);
+
+            tenderManager.PrikaziNaprednuPretragu(rezultat);
             Console.ReadLine();
         }
 
-        static void PredajaPonude()
+        // ==================== UPRAVLJANJE TENDERIMA ====================
+        static void UpravljanjeTenderima(TenderManager tenderManager)
         {
-            PretragaTendera();
-            Console.Write("Unesite ID tendera za predaju ponude: ");
-            if (!int.TryParse(Console.ReadLine(), out int tenderID)) return;
-            Tender t = tenders.FirstOrDefault(x => x.ID == tenderID);
-            if (t == null) { Console.WriteLine("Tender ne postoji."); Console.ReadLine(); return; }
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("=== UPRAVLJANJE TENDERIMA ===");
+                Console.WriteLine("1. Kreiraj tender");
+                Console.WriteLine("2. Prikaz tendera (sortirano)");
+                Console.WriteLine("3. Prikaz svih tendera (nesortirano)");
+                Console.WriteLine("4. Izmijeni tender");
+                Console.WriteLine("5. Obriši tender");
+                Console.WriteLine("0. Nazad");
+                Console.Write("Odabir: ");
+                string izbor = Console.ReadLine();
 
-            Ponuda p = new Ponuda();
-            p.ID = ponudaIDCounter++;
-            p.TenderID = tenderID;
+                switch (izbor)
+                {
+                    case "1":
+                        tenderManager.KreirajTender();
+                        Console.ReadLine();
+                        break;
+                    case "2":
+                        SortirajTendere(tenderManager);
+                        break;
+                    case "3":
+                        tenderManager.PrikaziSveTendere();
+                        Console.ReadLine();
+                        break;
+                    case "4":
+                        tenderManager.IzmijeniTender();
+                        Console.ReadLine();
+                        break;
+                    case "5":
+                        tenderManager.ObrisiTender();
+                        Console.ReadLine();
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.ReadLine();
+                        break;
+                }
+            }
+        }
+
+        // ==================== PREDAVA PONUDE ====================
+        static void PredajaPonude(TenderManager tenderManager, PonudaManager ponudaManager)
+        {
+            tenderManager.PrikaziSveTendere();
+            Console.Write("Unesite ID tendera: ");
+            if (!int.TryParse(Console.ReadLine(), out int tenderId)) return;
+
+            var tender = tenderManager.NadjiTenderPoId(tenderId);
+            if (tender == null)
+            {
+                Console.WriteLine("Tender ne postoji!");
+                Console.ReadLine();
+                return;
+            }
+            if (tender.RokPrijave < DateTime.Now)
+            {
+                Console.WriteLine("Rok prijave za ovaj tender je prošao!");
+                Console.ReadLine();
+                return;
+            }
+
+            Ponuda novaPonuda = new Ponuda
+            {
+                TenderId = tenderId,
+                Ponudjac = "",
+                Iznos = 0,
+                DatumPredaje = DateTime.Now
+            };
 
             Console.Write("Ime ponuđača: ");
-            p.Ponudjac = Console.ReadLine();
+            novaPonuda.Ponudjac = Console.ReadLine();
 
+            Console.Write("Iznos ponude: ");
             decimal iznos;
-            while (true)
+            if (decimal.TryParse(Console.ReadLine(), out iznos))
+                novaPonuda.Iznos = iznos;
+
+            try
             {
-                Console.Write("Iznos ponude: ");
-                if (decimal.TryParse(Console.ReadLine(), out iznos) && iznos > 0) break;
-                else Console.WriteLine("Iznos mora biti pozitivan!");
+                ponudaManager.DodajPonudu(novaPonuda, tenderManager);
+                Console.WriteLine("✅ Ponuda dodana!");
             }
-            p.Iznos = iznos;
-
-            DateTime datumPredaje;
-            while (true)
+            catch (Exception ex)
             {
-                Console.Write("Datum predaje (yyyy-MM-dd): ");
-                if (DateTime.TryParse(Console.ReadLine(), out datumPredaje))
-                {
-                    if (datumPredaje > t.RokPrijave)
-                        Console.WriteLine("Datum predaje je nakon roka! Pokušajte ponovo.");
-                    else break;
-                }
-                else Console.WriteLine("Neispravan format datuma.");
-            }
-            p.DatumPredaje = datumPredaje;
-
-            ponude.Add(p);
-            Console.WriteLine("Ponuda predana.");
-            Console.ReadLine();
-        }
-
-        static void PregledPonuda()
-        {
-            Console.Clear();
-            Console.WriteLine("Sve ponude:");
-            foreach (var p in ponude)
-            {
-                Tender t = tenders.FirstOrDefault(x => x.ID == p.TenderID);
-                Console.WriteLine($"{p.ID} - {p.Ponudjac} za tender {t?.Naziv}, Iznos: {p.Iznos}, Datum: {p.DatumPredaje:yyyy-MM-dd}");
+                Console.WriteLine($"❌ Greška: {ex.Message}");
             }
             Console.ReadLine();
         }
 
-        static void PretragaTendera()
+        // ==================== SORTIRANJE TENDERA ====================
+        static void SortirajTendere(TenderManager tenderManager)
         {
-            Console.Clear();
-            Console.Write("Unesite naziv tendera ili dio naziva: ");
-            string search = Console.ReadLine().ToLower();
-            var results = tenders.Where(t => t.Naziv.ToLower().Contains(search)).ToList();
+            Console.WriteLine("\n--- Sortiranje tendera ---");
+            Console.WriteLine("1. Po nazivu");
+            Console.WriteLine("2. Po datumu objave");
+            Console.WriteLine("3. Po datumu završetka");
+            Console.Write("Odaberi kriterij: ");
+            string kriterij = Console.ReadLine();
 
-            Console.WriteLine("Rezultati pretrage:");
-            foreach (var t in results)
+            var tenderi = tenderManager.DohvatiSveTendere();
+
+            IEnumerable<Tender> sortirani = kriterij switch
             {
-                Console.WriteLine($"{t.ID} - {t.Naziv}, {t.Kategorija}, {t.DatumObjave:yyyy-MM-dd} - {t.RokPrijave:yyyy-MM-dd}, {t.ProcijenjenaVrijednost} KM");
-            }
+                "1" => tenderi.OrderBy(t => t.Naziv),
+                "2" => tenderi.OrderBy(t => t.DatumObjave),
+                "3" => tenderi.OrderBy(t => t.DatumZavrsetka),
+                _ => tenderi
+            };
+
+            Console.WriteLine("\n--- Sortirani tenderi ---");
+            foreach (var t in sortirani)
+                Console.WriteLine($"{t.Id} - {t.Naziv}, {t.Kategorija}, Objavljeno: {t.DatumObjave:yyyy-MM-dd}, Zavrsetak: {t.DatumZavrsetka:yyyy-MM-dd}");
             Console.ReadLine();
         }
 
-        static void GenerisanjeIzvjestaja()
+        // ==================== SORTIRANJE PONUDA ====================
+        static void SortirajPonude(PonudaManager ponudaManager)
         {
-            Console.Clear();
-            Console.WriteLine("IZVJEŠTAJ:");
-            Console.WriteLine($"Ukupno tendera: {tenders.Count}");
-            Console.WriteLine($"Ukupno ponuda: {ponude.Count}");
-            if (ponude.Count > 0)
+            Console.WriteLine("\n--- Sortiranje ponuda ---");
+            Console.WriteLine("1. Po imenu ponuđača");
+            Console.WriteLine("2. Po iznosu");
+            Console.WriteLine("3. Po datumu predaje");
+            Console.Write("Odaberi kriterij: ");
+            string kriterij = Console.ReadLine();
+
+            var svePonude = ponudaManager.DohvatiSvePonude();
+
+            IEnumerable<Ponuda> sortirane = kriterij switch
             {
-                Console.WriteLine($"Prosječna vrijednost ponuda: {ponude.Average(p => p.Iznos):F2} KM");
-            }
+                "1" => svePonude.OrderBy(p => p.Ponudjac),
+                "2" => svePonude.OrderBy(p => p.Iznos),
+                "3" => svePonude.OrderBy(p => p.DatumPredaje),
+                _ => svePonude
+            };
+
+            Console.WriteLine("\n--- Sortirane ponude ---");
+            foreach (var p in sortirane)
+                Console.WriteLine($"ID: {p.Id} - {p.Ponudjac}, Iznos: {p.Iznos}, Datum: {p.DatumPredaje:yyyy-MM-dd}");
             Console.ReadLine();
         }
     }

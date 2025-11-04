@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AplikacijaZaTendere_tim3.Models
 {
@@ -13,6 +9,7 @@ namespace AplikacijaZaTendere_tim3.Models
         public string Opis { get; set; }
         public DateTime DatumObjave { get; set; }
         public DateTime RokPrijave { get; set; }
+        public DateTime DatumZavrsetka { get; set; }
         public string Kategorija { get; set; }
         public decimal ProcijenjenaVrijednost { get; set; }
     }

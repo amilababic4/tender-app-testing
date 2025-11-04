@@ -5,18 +5,6 @@ using AplikacijaZaTendere_tim3.Models;
 
 namespace AplikacijaZaTendere_tim3
 {
-    public class Tender
-    {
-        public int Id { get; set; }
-        public string Naziv { get; set; }
-        public string Opis { get; set; }
-        public DateTime DatumObjave { get; set; }
-        public DateTime RokPrijave { get; set; }
-        public DateTime DatumZavrsetka { get; set; }
-        public string Kategorija { get; set; }
-        public decimal ProcijenjenaVrijednost { get; set; }
-    }
-
     public class TenderManager
     {
         private List<Tender> tenders = new List<Tender>();
@@ -50,14 +38,10 @@ namespace AplikacijaZaTendere_tim3
                     Console.WriteLine("❌ Vrijednost mora biti pozitivan broj. Pokušajte ponovo.");
             }
 
-            // ✅ Datum objave se automatski postavlja
             DateTime datumObjave = DateTime.Now;
             Console.WriteLine($"📅 Datum objave: {datumObjave:yyyy-MM-dd}");
 
-            // ✅ Rok prijave ne smije biti u prošlosti
             DateTime rokPrijave = UnesiRokPrijave(datumObjave);
-
-            // ✅ Datum završetka mora biti poslije roka prijave
             DateTime datumZavrsetka = UnesiDatumZavrsetka(rokPrijave);
 
             Tender noviTender = new Tender
@@ -90,12 +74,11 @@ namespace AplikacijaZaTendere_tim3
                         break;
                 }
                 else
-                {
                     Console.WriteLine("❌ Neispravan format datuma. Pokušajte ponovo.");
-                }
             }
             return rok;
         }
+ 
 
         private DateTime UnesiDatumZavrsetka(DateTime rokPrijave)
         {
@@ -111,9 +94,7 @@ namespace AplikacijaZaTendere_tim3
                         break;
                 }
                 else
-                {
                     Console.WriteLine("❌ Neispravan format datuma. Pokušajte ponovo.");
-                }
             }
             return zavrsetak;
         }
@@ -156,21 +137,138 @@ namespace AplikacijaZaTendere_tim3
             Console.WriteLine("✅ Tender uspješno obrisan!");
         }
 
-        public Tender NadjiTenderPoId(int id)
+        public void IzmijeniTender()
         {
-            return tenders.FirstOrDefault(t => t.Id == id);
+            PrikaziSveTendere();
+            Console.Write("Unesite ID tendera za izmjenu: ");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("❌ Neispravan ID.");
+                return;
+            }
+
+            var tender = tenders.FirstOrDefault(t => t.Id == id);
+            if (tender == null)
+            {
+                Console.WriteLine("❌ Tender ne postoji.");
+                return;
+            }
+
+            Console.Write("Novi naziv (Enter za zadržati trenutni): ");
+            string noviNaziv = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(noviNaziv))
+                tender.Naziv = noviNaziv;
+
+            Console.Write("Novi opis (Enter za zadržati trenutni): ");
+            string noviOpis = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(noviOpis))
+                tender.Opis = noviOpis;
+
+            Console.Write("Nova kategorija (Enter za zadržati trenutnu): ");
+            string novaKategorija = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(novaKategorija))
+                tender.Kategorija = novaKategorija;
+
+            Console.Write("Nova procijenjena vrijednost (Enter za zadržati trenutnu): ");
+            string novaVrijednost = Console.ReadLine();
+            if (decimal.TryParse(novaVrijednost, out decimal vrijednost) && vrijednost > 0)
+                tender.ProcijenjenaVrijednost = vrijednost;
+
+            Console.WriteLine("✅ Tender uspješno izmijenjen!");
         }
 
-        public bool PostojiTender(int id)
+        public Tender NadjiTenderPoId(int id) => tenders.FirstOrDefault(t => t.Id == id);
+        public bool PostojiTender(int id) => tenders.Any(t => t.Id == id);
+        public List<Tender> PretraziTenderPoNazivu(string naziv) =>
+            tenders.Where(t => t.Naziv.Contains(naziv, StringComparison.OrdinalIgnoreCase)).ToList();
+        public List<Tender> DohvatiSveTendere() => tenders;
+
+        // ==================== NAPREDNA PRETRAGA TENDERA ====================
+        public List<Tender> NaprednaPretraga(
+            string naziv = null,
+            string kategorija = null,
+            DateTime? datumObjaveOd = null,
+            DateTime? datumObjaveDo = null,
+            DateTime? rokPrijaveOd = null,
+            DateTime? rokPrijaveDo = null,
+            decimal? minVrijednost = null,
+            decimal? maxVrijednost = null,
+            string status = null,
+            string sortirajPo = "prioritet")
         {
-            return tenders.Any(t => t.Id == id);
+            IEnumerable<Tender> rezultat = tenders;
+
+            // 🔍 Filtriranje po kriterijima
+            if (!string.IsNullOrWhiteSpace(naziv))
+                rezultat = rezultat.Where(t => t.Naziv.Contains(naziv, StringComparison.OrdinalIgnoreCase));
+
+            if (!string.IsNullOrWhiteSpace(kategorija))
+                rezultat = rezultat.Where(t => t.Kategorija.Equals(kategorija, StringComparison.OrdinalIgnoreCase));
+
+            if (datumObjaveOd.HasValue)
+                rezultat = rezultat.Where(t => t.DatumObjave >= datumObjaveOd.Value);
+
+            if (datumObjaveDo.HasValue)
+                rezultat = rezultat.Where(t => t.DatumObjave <= datumObjaveDo.Value);
+
+            if (rokPrijaveOd.HasValue)
+                rezultat = rezultat.Where(t => t.RokPrijave >= rokPrijaveOd.Value);
+
+            if (rokPrijaveDo.HasValue)
+                rezultat = rezultat.Where(t => t.RokPrijave <= rokPrijaveDo.Value);
+
+            if (minVrijednost.HasValue)
+                rezultat = rezultat.Where(t => t.ProcijenjenaVrijednost >= minVrijednost.Value);
+
+            if (maxVrijednost.HasValue)
+                rezultat = rezultat.Where(t => t.ProcijenjenaVrijednost <= maxVrijednost.Value);
+
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                DateTime sada = DateTime.Now;
+                rezultat = rezultat.Where(t =>
+                    status.Equals("aktivan", StringComparison.OrdinalIgnoreCase) ? t.RokPrijave > sada :
+                    status.Equals("zavrsen", StringComparison.OrdinalIgnoreCase) ? t.DatumZavrsetka < sada :
+                    status.Equals("u toku", StringComparison.OrdinalIgnoreCase) ? (t.DatumObjave <= sada && t.RokPrijave >= sada) :
+                    true);
+            }
+
+            // 🧭 Sortiranje po prioritetima
+            rezultat = sortirajPo.ToLower() switch
+            {
+                "naziv" => rezultat.OrderBy(t => t.Naziv),
+                "vrijednost" => rezultat.OrderByDescending(t => t.ProcijenjenaVrijednost),
+                "datumobjave" => rezultat.OrderByDescending(t => t.DatumObjave),
+                "rokprijave" => rezultat.OrderBy(t => t.RokPrijave),
+                _ => rezultat.OrderBy(t => t.RokPrijave) // po defaultu najskoriji tenderi prvi
+            };
+
+            return rezultat.ToList();
         }
 
-        public List<Tender> PretraziTenderPoNazivu(string naziv)
+        public void PrikaziNaprednuPretragu(List<Tender> lista)
         {
-            return tenders
-                .Where(t => t.Naziv.Contains(naziv, StringComparison.OrdinalIgnoreCase))
-                .ToList();
+            Console.WriteLine("=== Rezultati napredne pretrage ===");
+            if (lista == null || !lista.Any())
+            {
+                Console.WriteLine("Nema rezultata koji odgovaraju zadanim kriterijima.");
+                return;
+            }
+
+            foreach (var t in lista)
+            {
+                string status = DateTime.Now > t.DatumZavrsetka ? "Završen" :
+                                DateTime.Now < t.RokPrijave ? "Otvoren" : "U toku";
+                Console.WriteLine($"ID: {t.Id}, Naziv: {t.Naziv}, Kategorija: {t.Kategorija}, Vrijednost: {t.ProcijenjenaVrijednost:C}, Status: {status}");
+                Console.WriteLine($"Objavljen: {t.DatumObjave:yyyy-MM-dd}, Rok prijave: {t.RokPrijave:yyyy-MM-dd}, Zavrsetak: {t.DatumZavrsetka:yyyy-MM-dd}");
+                Console.WriteLine("-------------------------------");
+            }
         }
+
+
+
+
     }
+
+
 }
