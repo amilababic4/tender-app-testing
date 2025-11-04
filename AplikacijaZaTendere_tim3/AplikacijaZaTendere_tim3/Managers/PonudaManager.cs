@@ -11,7 +11,7 @@ namespace AplikacijaZaTendere_tim3.Managers
     {
         private List<Ponuda> ponude = new List<Ponuda>();
 
-        // ==================== DODAVANJE PONUDE ====================
+        // DODAVANJE PONUDE 
         public void DodajPonudu(Ponuda ponuda, TenderManager tenderManager)
         {
             if (!tenderManager.PostojiTender(ponuda.TenderId))
@@ -23,14 +23,14 @@ namespace AplikacijaZaTendere_tim3.Managers
             ponude.Add(ponuda);
         }
 
-        // ==================== IZMJENA PONUDE ====================
+        //  IZMJENA PONUDE 
         public void IzmijeniPonudu(Ponuda ponuda, string trenutniPonudjac)
         {
             var p = ponude.FirstOrDefault(x => x.Id == ponuda.Id);
             if (p == null)
                 throw new Exception("Ponuda ne postoji");
 
-            // ✅ Ograničenje: samo vlasnik ponude može izmijeniti svoju ponudu
+            //  Ograničenje: samo vlasnik ponude može izmijeniti svoju ponudu
             if (!string.Equals(p.Ponudjac, trenutniPonudjac, StringComparison.OrdinalIgnoreCase))
                 throw new Exception("Ne možete izmijeniti tuđu ponudu!");
 
@@ -39,7 +39,7 @@ namespace AplikacijaZaTendere_tim3.Managers
             p.DatumPredaje = DateTime.Now;
         }
 
-        // ==================== BRISANJE PONUDE ====================
+        //  BRISANJE PONUDE 
         public void ObrisiPonudu(int id, string trenutniPonudjac = null)
         {
             var p = ponude.FirstOrDefault(x => x.Id == id);
@@ -54,19 +54,19 @@ namespace AplikacijaZaTendere_tim3.Managers
             ponude.Remove(p);
         }
 
-        // ==================== PREGLED PONUDA ZA TENDER ====================
+        // PREGLED PONUDA ZA TENDER 
         public List<Ponuda> PregledPonudaZaTender(int tenderId)
         {
             return ponude.Where(p => p.TenderId == tenderId).ToList();
         }
 
-        // ==================== DOHVATI SVE PONUDE ====================
+        //  DOHVATI SVE PONUDE 
         public List<Ponuda> DohvatiSvePonude()
         {
             return ponude;
         }
 
-        // ==================== PREGLED PONUDA ZA PONUĐAČA ====================
+        // PREGLED PONUDA ZA PONUĐAČA 
         public List<Ponuda> PregledPonudaZaPonudjaca(string ponudjac)
         {
             return ponude.Where(p =>

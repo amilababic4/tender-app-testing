@@ -35,11 +35,11 @@ namespace AplikacijaZaTendere_tim3
                 if (decimal.TryParse(Console.ReadLine(), out vrijednost) && vrijednost > 0)
                     break;
                 else
-                    Console.WriteLine("❌ Vrijednost mora biti pozitivan broj. Pokušajte ponovo.");
+                    Console.WriteLine(" Vrijednost mora biti pozitivan broj. Pokušajte ponovo.");
             }
 
             DateTime datumObjave = DateTime.Now;
-            Console.WriteLine($"📅 Datum objave: {datumObjave:yyyy-MM-dd}");
+            Console.WriteLine($" Datum objave: {datumObjave:yyyy-MM-dd}");
 
             DateTime rokPrijave = UnesiRokPrijave(datumObjave);
             DateTime datumZavrsetka = UnesiDatumZavrsetka(rokPrijave);
@@ -57,7 +57,7 @@ namespace AplikacijaZaTendere_tim3
             };
 
             tenders.Add(noviTender);
-            Console.WriteLine("✅ Tender uspješno kreiran!");
+            Console.WriteLine(" Tender uspješno kreiran!");
         }
 
         private DateTime UnesiRokPrijave(DateTime datumObjave)
@@ -69,12 +69,12 @@ namespace AplikacijaZaTendere_tim3
                 if (DateTime.TryParse(Console.ReadLine(), out rok))
                 {
                     if (rok < datumObjave)
-                        Console.WriteLine("❌ Rok prijave ne smije biti u prošlosti. Pokušajte ponovo.");
+                        Console.WriteLine(" Rok prijave ne smije biti u prošlosti. Pokušajte ponovo.");
                     else
                         break;
                 }
                 else
-                    Console.WriteLine("❌ Neispravan format datuma. Pokušajte ponovo.");
+                    Console.WriteLine(" Neispravan format datuma. Pokušajte ponovo.");
             }
             return rok;
         }
@@ -89,12 +89,12 @@ namespace AplikacijaZaTendere_tim3
                 if (DateTime.TryParse(Console.ReadLine(), out zavrsetak))
                 {
                     if (zavrsetak <= rokPrijave)
-                        Console.WriteLine($"❌ Datum završetka mora biti POSLIJE roka prijave ({rokPrijave:yyyy-MM-dd}). Pokušajte ponovo.");
+                        Console.WriteLine($" Datum završetka mora biti POSLIJE roka prijave ({rokPrijave:yyyy-MM-dd}). Pokušajte ponovo.");
                     else
                         break;
                 }
                 else
-                    Console.WriteLine("❌ Neispravan format datuma. Pokušajte ponovo.");
+                    Console.WriteLine(" Neispravan format datuma. Pokušajte ponovo.");
             }
             return zavrsetak;
         }
@@ -122,19 +122,19 @@ namespace AplikacijaZaTendere_tim3
             Console.Write("Unesite ID tendera za brisanje: ");
             if (!int.TryParse(Console.ReadLine(), out int id))
             {
-                Console.WriteLine("❌ Neispravan ID.");
+                Console.WriteLine(" Neispravan ID.");
                 return;
             }
 
             var tender = tenders.FirstOrDefault(t => t.Id == id);
             if (tender == null)
             {
-                Console.WriteLine("❌ Tender sa datim ID-om ne postoji.");
+                Console.WriteLine(" Tender sa datim ID-om ne postoji.");
                 return;
             }
 
             tenders.Remove(tender);
-            Console.WriteLine("✅ Tender uspješno obrisan!");
+            Console.WriteLine(" Tender uspješno obrisan!");
         }
 
         public void IzmijeniTender()
@@ -143,14 +143,14 @@ namespace AplikacijaZaTendere_tim3
             Console.Write("Unesite ID tendera za izmjenu: ");
             if (!int.TryParse(Console.ReadLine(), out int id))
             {
-                Console.WriteLine("❌ Neispravan ID.");
+                Console.WriteLine(" Neispravan ID.");
                 return;
             }
 
             var tender = tenders.FirstOrDefault(t => t.Id == id);
             if (tender == null)
             {
-                Console.WriteLine("❌ Tender ne postoji.");
+                Console.WriteLine(" Tender ne postoji.");
                 return;
             }
 
@@ -174,7 +174,7 @@ namespace AplikacijaZaTendere_tim3
             if (decimal.TryParse(novaVrijednost, out decimal vrijednost) && vrijednost > 0)
                 tender.ProcijenjenaVrijednost = vrijednost;
 
-            Console.WriteLine("✅ Tender uspješno izmijenjen!");
+            Console.WriteLine(" Tender uspješno izmijenjen!");
         }
 
         public Tender NadjiTenderPoId(int id) => tenders.FirstOrDefault(t => t.Id == id);
@@ -183,7 +183,7 @@ namespace AplikacijaZaTendere_tim3
             tenders.Where(t => t.Naziv.Contains(naziv, StringComparison.OrdinalIgnoreCase)).ToList();
         public List<Tender> DohvatiSveTendere() => tenders;
 
-        // ==================== NAPREDNA PRETRAGA TENDERA ====================
+        //  NAPREDNA PRETRAGA TENDERA 
         public List<Tender> NaprednaPretraga(
             string naziv = null,
             string kategorija = null,
@@ -198,7 +198,7 @@ namespace AplikacijaZaTendere_tim3
         {
             IEnumerable<Tender> rezultat = tenders;
 
-            // 🔍 Filtriranje po kriterijima
+            // Filtriranje po kriterijima
             if (!string.IsNullOrWhiteSpace(naziv))
                 rezultat = rezultat.Where(t => t.Naziv.Contains(naziv, StringComparison.OrdinalIgnoreCase));
 
@@ -233,14 +233,14 @@ namespace AplikacijaZaTendere_tim3
                     true);
             }
 
-            // 🧭 Sortiranje po prioritetima
+            // Sortiranje po prioritetima
             rezultat = sortirajPo.ToLower() switch
             {
                 "naziv" => rezultat.OrderBy(t => t.Naziv),
                 "vrijednost" => rezultat.OrderByDescending(t => t.ProcijenjenaVrijednost),
                 "datumobjave" => rezultat.OrderByDescending(t => t.DatumObjave),
                 "rokprijave" => rezultat.OrderBy(t => t.RokPrijave),
-                _ => rezultat.OrderBy(t => t.RokPrijave) // po defaultu najskoriji tenderi prvi
+                _ => rezultat.OrderBy(t => t.RokPrijave) 
             };
 
             return rezultat.ToList();

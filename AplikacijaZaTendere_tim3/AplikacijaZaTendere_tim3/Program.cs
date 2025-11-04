@@ -43,14 +43,14 @@ namespace AplikacijaZaTendere_tim3
                         kraj = true;
                         break;
                     default:
-                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.WriteLine(" Nevažeći unos!");
                         Console.ReadLine();
                         break;
                 }
             }
         }
 
-        // ==================== ADMINISTRATOR MENU ====================
+        // ADMINISTRATOR MENU 
         static void AdministratorMenu(TenderManager tenderManager, PonudaManager ponudaManager, IzvjestajService izvjestajService)
         {
             while (true)
@@ -79,14 +79,14 @@ namespace AplikacijaZaTendere_tim3
                     case "0":
                         return;
                     default:
-                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.WriteLine(" Nevažeći unos!");
                         Console.ReadLine();
                         break;
                 }
             }
         }
 
-        // ==================== PONUĐAČ MENU ====================
+        //  PONUĐAČ MENU 
         static void PonudjacMenu(TenderManager tenderManager, PonudaManager ponudaManager)
         {
             while (true)
@@ -133,13 +133,13 @@ namespace AplikacijaZaTendere_tim3
                         Console.Write("Unesite ID ponude koju želite izmijeniti: ");
                         if (int.TryParse(Console.ReadLine(), out int idIzmjena))
                         {
-                            // 🔍 Provjera da li postoji ponuda s tim ID-jem
+                            // Provjera da li postoji ponuda s tim ID-jem
                             var ponudaZaIzmjenu = ponude.FirstOrDefault(p => p.Id == idIzmjena);
                             if (ponudaZaIzmjenu == null)
                             {
-                                Console.WriteLine("❌ Ponuda s tim ID-jem ne postoji!");
+                                Console.WriteLine(" Ponuda s tim ID-jem ne postoji!");
                                 Console.ReadLine();
-                                break; // ⛔ odmah prekid
+                                break; //  odmah prekid
                             }
 
                             Console.Write("Novi iznos: ");
@@ -149,21 +149,21 @@ namespace AplikacijaZaTendere_tim3
                                 {
                                     var nova = new Ponuda { Id = idIzmjena, Iznos = noviIznos };
                                     ponudaManager.IzmijeniPonudu(nova, imePonudjaca);
-                                    Console.WriteLine("✅ Ponuda uspješno izmijenjena!");
+                                    Console.WriteLine(" Ponuda uspješno izmijenjena!");
                                 }
                                 catch (Exception ex)
                                 {
-                                    Console.WriteLine($"❌ Greška: {ex.Message}");
+                                    Console.WriteLine($" Greška: {ex.Message}");
                                 }
                             }
                             else
                             {
-                                Console.WriteLine("❌ Pogrešan unos iznosa!");
+                                Console.WriteLine(" Pogrešan unos iznosa!");
                             }
                         }
                         else
                         {
-                            Console.WriteLine("❌ Pogrešan unos ID-a!");
+                            Console.WriteLine(" Pogrešan unos ID-a!");
                         }
 
                         Console.ReadLine();
@@ -173,14 +173,14 @@ namespace AplikacijaZaTendere_tim3
                     case "0":
                         return;
                     default:
-                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.WriteLine(" Nevažeći unos!");
                         Console.ReadLine();
                         break;
                 }
             }
         }
 
-        // ==================== ZAPOSLENIK MENU ====================
+        //  ZAPOSLENIK MENU 
         static void ZaposlenikMenu(TenderManager tenderManager, IzvjestajService izvjestajService, PonudaManager ponudaManager)
         {
             while (true)
@@ -218,14 +218,14 @@ namespace AplikacijaZaTendere_tim3
                     case "0":
                         return;
                     default:
-                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.WriteLine(" Nevažeći unos!");
                         Console.ReadLine();
                         break;
                 }
             }
         }
 
-        // ==================== NAPREDNA PRETRAGA TENDERA ====================
+        //  NAPREDNA PRETRAGA TENDERA 
         static void NaprednaPretragaTenderi(TenderManager tenderManager)
         {
             Console.Clear();
@@ -259,7 +259,7 @@ namespace AplikacijaZaTendere_tim3
             Console.ReadLine();
         }
 
-        // ==================== UPRAVLJANJE TENDERIMA ====================
+        //  UPRAVLJANJE TENDERIMA 
         static void UpravljanjeTenderima(TenderManager tenderManager)
         {
             while (true)
@@ -299,14 +299,14 @@ namespace AplikacijaZaTendere_tim3
                     case "0":
                         return;
                     default:
-                        Console.WriteLine("❌ Nevažeći unos!");
+                        Console.WriteLine(" Nevažeći unos!");
                         Console.ReadLine();
                         break;
                 }
             }
         }
 
-        // ==================== PREDAVA PONUDE ====================
+        //  PREDAVA PONUDE 
         static void PredajaPonude(TenderManager tenderManager, PonudaManager ponudaManager)
         {
             tenderManager.PrikaziSveTendere();
@@ -346,16 +346,16 @@ namespace AplikacijaZaTendere_tim3
             try
             {
                 ponudaManager.DodajPonudu(novaPonuda, tenderManager);
-                Console.WriteLine("✅ Ponuda dodana!");
+                Console.WriteLine(" Ponuda dodana!");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Greška: {ex.Message}");
+                Console.WriteLine($" Greška: {ex.Message}");
             }
             Console.ReadLine();
         }
 
-        // ==================== SORTIRANJE TENDERA ====================
+        //  SORTIRANJE TENDERA 
         static void SortirajTendere(TenderManager tenderManager)
         {
             Console.WriteLine("\n--- Sortiranje tendera ---");
@@ -381,7 +381,7 @@ namespace AplikacijaZaTendere_tim3
             Console.ReadLine();
         }
 
-        // ==================== SORTIRANJE PONUDA ====================
+        //  SORTIRANJE PONUDA 
         static void SortirajPonude(PonudaManager ponudaManager)
         {
             Console.WriteLine("\n--- Sortiranje ponuda ---");
