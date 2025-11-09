@@ -60,6 +60,7 @@ namespace AplikacijaZaTendere_tim3
                 Console.WriteLine("1. Upravljanje tenderima");
                 Console.WriteLine("2. Pregled ponuda (sortirano)");
                 Console.WriteLine("3. Generisanje izvještaja");
+                Console.WriteLine("4. Evaluacija tendera i ponuda");
                 Console.WriteLine("0. Nazad");
                 Console.Write("Odabir: ");
                 string izbor = Console.ReadLine();
@@ -74,6 +75,10 @@ namespace AplikacijaZaTendere_tim3
                         break;
                     case "3":
                         izvjestajService.GenerisiIzvjestaj();
+                        Console.ReadLine();
+                        break;
+                    case "4":
+                        tenderManager.EvaluirajTendereIPonude(ponudaManager);
                         Console.ReadLine();
                         break;
                     case "0":

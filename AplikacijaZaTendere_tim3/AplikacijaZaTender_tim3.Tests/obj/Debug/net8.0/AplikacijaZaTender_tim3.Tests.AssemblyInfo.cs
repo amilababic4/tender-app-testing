@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AplikacijaZaTender_tim3.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f47c1f7b80256ad7847d5f472f8942e87b03b37")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f954806a0aa008ac65173c80b0ecf36dbe4cb086")]
 [assembly: System.Reflection.AssemblyProductAttribute("AplikacijaZaTender_tim3.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AplikacijaZaTender_tim3.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
