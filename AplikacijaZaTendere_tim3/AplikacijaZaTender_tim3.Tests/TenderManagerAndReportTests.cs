@@ -64,5 +64,22 @@ namespace AplikacijaZaTendere.Tests
             Assert.Contains("Ukupan broj tendera: 2", output);
             Assert.Contains("Prosječna procijenjena vrijednost", output);
         }
+
+        [Fact(DisplayName = "GenerisiIzvjestaj_PrintsMessage_WhenNoTendersExist")]
+        public void GenerisiIzvjestaj_PrintsMessage_WhenNoTendersExist()
+        {
+            var tm = new TenderManager(); // prazna lista tendera
+            var svc = new IzvjestajService(tm);
+
+            var sw = new StringWriter();
+            Console.SetOut(sw);
+
+            svc.GenerisiIzvjestaj(); // sada se izvršava if(tenders == null || !tenders.Any())
+            var output = sw.ToString();
+
+            Assert.Contains("Nema dostupnih tendera za izvještaj", output);
+        }
+
+
     }
 }
