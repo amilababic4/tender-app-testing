@@ -420,16 +420,16 @@
           }
         }
       },
-      "xunit.runner.visualstudio/3.1.5": {
+      "xunit.runner.visualstudio/3.0.0": {
         "type": "package",
         "compile": {
-          "lib/net8.0/_._": {}
+          "lib/net6.0/_._": {}
         },
         "runtime": {
-          "lib/net8.0/_._": {}
+          "lib/net6.0/_._": {}
         },
         "build": {
-          "build/net8.0/xunit.runner.visualstudio.props": {}
+          "build/net6.0/xunit.runner.visualstudio.props": {}
         }
       },
       "AplikacijaZaTendere_tim3/1.0.0": {
@@ -1010,10 +1010,10 @@
         "xunit.extensibility.execution.nuspec"
       ]
     },
-    "xunit.runner.visualstudio/3.1.5": {
-      "sha512": "tKi7dSTwP4m5m9eXPM2Ime4Kn7xNf4x4zT9sdLO/G4hZVnQCRiMTWoSZqI/pYTVeI27oPPqHBKYI/DjJ9GsYgA==",
+    "xunit.runner.visualstudio/3.0.0": {
+      "sha512": "HggUqjQJe8PtDxcP25Q+CnR6Lz4oX3GElhD9V4oU2+75x9HI6A6sxbfKGS4UwU4t4yJaS9fBmAuriz8bQApNjw==",
       "type": "package",
-      "path": "xunit.runner.visualstudio/3.1.5",
+      "path": "xunit.runner.visualstudio/3.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1022,12 +1022,12 @@
         "build/net472/xunit.abstractions.dll",
         "build/net472/xunit.runner.visualstudio.props",
         "build/net472/xunit.runner.visualstudio.testadapter.dll",
-        "build/net8.0/xunit.abstractions.dll",
-        "build/net8.0/xunit.runner.visualstudio.props",
-        "build/net8.0/xunit.runner.visualstudio.testadapter.dll",
+        "build/net6.0/xunit.abstractions.dll",
+        "build/net6.0/xunit.runner.visualstudio.props",
+        "build/net6.0/xunit.runner.visualstudio.testadapter.dll",
         "lib/net472/_._",
-        "lib/net8.0/_._",
-        "xunit.runner.visualstudio.3.1.5.nupkg.sha512",
+        "lib/net6.0/_._",
+        "xunit.runner.visualstudio.3.0.0.nupkg.sha512",
         "xunit.runner.visualstudio.nuspec"
       ]
     },
@@ -1043,27 +1043,27 @@
       "Microsoft.NET.Test.Sdk >= 18.0.1",
       "coverlet.collector >= 6.0.4",
       "xunit >= 2.9.3",
-      "xunit.runner.visualstudio >= 3.1.5"
+      "xunit.runner.visualstudio >= 2.10.0"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\AmilaB\\.nuget\\packages\\": {},
+    "C:\\Users\\WIN10\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
+      "projectUniqueName": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
       "projectName": "AplikacijaZaTender_tim3.Tests",
-      "projectPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
-      "packagesPath": "C:\\Users\\AmilaB\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\obj\\",
+      "projectPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
+      "packagesPath": "C:\\Users\\WIN10\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\AmilaB\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\WIN10\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -1078,8 +1078,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj": {
-              "projectPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj"
+            "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj": {
+              "projectPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj"
             }
           }
         }
@@ -1094,7 +1094,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.200"
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net8.0": {
@@ -1115,10 +1115,8 @@
             "version": "[2.9.3, )"
           },
           "xunit.runner.visualstudio": {
-            "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
-            "suppressParent": "All",
             "target": "Package",
-            "version": "[3.1.5, )"
+            "version": "[2.10.0, )"
           }
         },
         "imports": [
@@ -1137,8 +1135,20 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "AplikacijaZaTender_tim3.Tests depends on xunit.runner.visualstudio (>= 2.10.0) but xunit.runner.visualstudio 2.10.0 was not found. xunit.runner.visualstudio 3.0.0 was resolved instead.",
+      "libraryId": "xunit.runner.visualstudio",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
 }

@@ -14,6 +14,17 @@ namespace AplikacijaZaTendere_tim3.Managers
         // DODAVANJE PONUDE 
         public void DodajPonudu(Ponuda ponuda, TenderManager tenderManager)
         {
+            //dodano za tdd 
+            var tender = tenderManager.NadjiTenderPoId(ponuda.TenderId);
+
+            if (tender.Status == "Zatvoren")
+                throw new Exception("Tender je zatvoren – prijave nisu moguće");
+
+            if (ponuda.DatumPredaje > tender.RokPrijave)
+                throw new Exception("Ponuda predana nakon isteka roka");
+
+            //kraj
+
             if (!tenderManager.PostojiTender(ponuda.TenderId))
                 throw new Exception("Tender ne postoji");
 

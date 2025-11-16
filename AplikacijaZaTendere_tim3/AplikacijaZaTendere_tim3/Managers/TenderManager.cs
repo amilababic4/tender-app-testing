@@ -348,6 +348,26 @@ namespace AplikacijaZaTendere_tim3
             Console.WriteLine("\nEvaluacija završena.");
         }
 
+        //dodano za tdd
+        public void ZatvoriTender(int tenderId, PonudaManager ponudaManager)
+        {
+            var tender = NadjiTenderPoId(tenderId);
+            if (tender == null)
+                throw new Exception("Tender ne postoji");
+
+            if (tender.Status == "Zatvoren")
+                throw new Exception("Tender je već zatvoren");
+
+            // Brisanje ponuda predanih nakon roka
+            var svePonude = ponudaManager.PregledPonudaZaTender(tenderId);
+            foreach (var p in svePonude.Where(x => x.DatumPredaje > tender.RokPrijave).ToList())
+            {
+                ponudaManager.ObrisiPonudu(p.Id);
+            }
+
+            tender.Status = "Zatvoren";
+        }
+
 
 
 

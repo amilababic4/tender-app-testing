@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj": {}
+    "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj": {
+    "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj",
+        "projectUniqueName": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj",
         "projectName": "AplikacijaZaTendere_tim3",
-        "projectPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj",
-        "packagesPath": "C:\\Users\\AmilaB\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\obj\\",
+        "projectPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj",
+        "packagesPath": "C:\\Users\\WIN10\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\AmilaB\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\WIN10\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -44,7 +44,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -71,24 +71,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj": {
+    "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
         "projectName": "AplikacijaZaTender_tim3.Tests",
-        "projectPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
-        "packagesPath": "C:\\Users\\AmilaB\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\obj\\",
+        "projectPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\AplikacijaZaTender_tim3.Tests.csproj",
+        "packagesPath": "C:\\Users\\WIN10\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTender_tim3.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\AmilaB\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\WIN10\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -103,8 +103,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj": {
-                "projectPath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj"
+              "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj": {
+                "projectPath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj"
               }
             }
           }
@@ -119,7 +119,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -140,10 +140,8 @@
               "version": "[2.9.3, )"
             },
             "xunit.runner.visualstudio": {
-              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
-              "suppressParent": "All",
               "target": "Package",
-              "version": "[3.1.5, )"
+              "version": "[2.10.0, )"
             }
           },
           "imports": [
@@ -162,7 +160,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

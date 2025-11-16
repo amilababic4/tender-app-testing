@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "CUJs2b3SN48=",
+  "dgSpecHash": "RO2wyMmqwJ8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\AmilaB\\Documents\\5.semestar\\vvs\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj",
+  "projectFilePath": "C:\\Users\\WIN10\\Desktop\\VVS\\AplikacijaZaTender\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3\\AplikacijaZaTendere_tim3.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\AmilaB\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512"
+    "C:\\Users\\WIN10\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512"
   ],
   "logs": []
 }

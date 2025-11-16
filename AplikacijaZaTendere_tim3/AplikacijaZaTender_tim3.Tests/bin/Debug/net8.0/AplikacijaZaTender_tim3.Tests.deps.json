@@ -12,7 +12,7 @@
           "Microsoft.NET.Test.Sdk": "18.0.1",
           "coverlet.collector": "6.0.4",
           "xunit": "2.9.3",
-          "xunit.runner.visualstudio": "3.1.5"
+          "xunit.runner.visualstudio": "3.0.0"
         },
         "runtime": {
           "AplikacijaZaTender_tim3.Tests.dll": {}
@@ -345,7 +345,7 @@
           }
         }
       },
-      "xunit.runner.visualstudio/3.1.5": {},
+      "xunit.runner.visualstudio/3.0.0": {},
       "AplikacijaZaTendere_tim3/1.0.0": {
         "dependencies": {
           "Newtonsoft.Json": "13.0.4"
@@ -470,12 +470,12 @@
       "path": "xunit.extensibility.execution/2.9.3",
       "hashPath": "xunit.extensibility.execution.2.9.3.nupkg.sha512"
     },
-    "xunit.runner.visualstudio/3.1.5": {
+    "xunit.runner.visualstudio/3.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-tKi7dSTwP4m5m9eXPM2Ime4Kn7xNf4x4zT9sdLO/G4hZVnQCRiMTWoSZqI/pYTVeI27oPPqHBKYI/DjJ9GsYgA==",
-      "path": "xunit.runner.visualstudio/3.1.5",
-      "hashPath": "xunit.runner.visualstudio.3.1.5.nupkg.sha512"
+      "sha512": "sha512-HggUqjQJe8PtDxcP25Q+CnR6Lz4oX3GElhD9V4oU2+75x9HI6A6sxbfKGS4UwU4t4yJaS9fBmAuriz8bQApNjw==",
+      "path": "xunit.runner.visualstudio/3.0.0",
+      "hashPath": "xunit.runner.visualstudio.3.0.0.nupkg.sha512"
     },
     "AplikacijaZaTendere_tim3/1.0.0": {
       "type": "project",

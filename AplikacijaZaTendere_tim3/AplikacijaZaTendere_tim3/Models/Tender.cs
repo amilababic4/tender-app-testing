@@ -12,5 +12,7 @@ namespace AplikacijaZaTendere_tim3.Models
         public DateTime DatumZavrsetka { get; set; }
         public string Kategorija { get; set; }
         public decimal ProcijenjenaVrijednost { get; set; }
+        public string Status { get; set; } = "Otvoren"; //dodano za tdd
+
     }
 }
