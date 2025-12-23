@@ -74,7 +74,29 @@ namespace AplikacijaZaTendere_tim3
                         SortirajPonude(ponudaManager);
                         break;
                     case "3":
-                        izvjestajService.GenerisiIzvjestaj();
+                        tenderManager.PrikaziSveTendere();
+                        Console.Write("\nUnesite ID tendera za izvještaj: ");
+
+                        if (int.TryParse(Console.ReadLine(), out int idTendera))
+                        {
+                            var tender = tenderManager.NadjiTenderPoId(idTendera);
+
+                            if (tender != null)
+                            {
+                                string izvjestaj = izvjestajService.GenerisiDetaljanIzvjestaj(tender);
+                                Console.Clear();
+                                Console.WriteLine(izvjestaj);
+                            }
+                            else
+                            {
+                                Console.WriteLine(" Tender s tim ID-jem ne postoji!");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine(" Neispravan unos ID-a!");
+                        }
+
                         Console.ReadLine();
                         break;
                     case "4":
@@ -211,7 +233,29 @@ namespace AplikacijaZaTendere_tim3
                         Console.ReadLine();
                         break;
                     case "2":
-                        izvjestajService.GenerisiIzvjestaj();
+                        tenderManager.PrikaziSveTendere();
+                        Console.Write("\nUnesite ID tendera za izvještaj: ");
+
+                        if (int.TryParse(Console.ReadLine(), out int idTendera))
+                        {
+                            var tender = tenderManager.NadjiTenderPoId(idTendera);
+
+                            if (tender != null)
+                            {
+                                string izvjestaj = izvjestajService.GenerisiDetaljanIzvjestaj(tender);
+                                Console.Clear();
+                                Console.WriteLine(izvjestaj);
+                            }
+                            else
+                            {
+                                Console.WriteLine(" Tender s tim ID-jem ne postoji!");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine(" Neispravan unos ID-a!");
+                        }
+
                         Console.ReadLine();
                         break;
                     case "3":

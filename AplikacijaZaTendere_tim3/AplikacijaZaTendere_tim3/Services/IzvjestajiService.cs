@@ -1,9 +1,10 @@
-﻿using System;
+﻿using AplikacijaZaTendere_tim3.Managers;
+using AplikacijaZaTendere_tim3.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using AplikacijaZaTendere_tim3.Managers;
 
 namespace AplikacijaZaTendere_tim3.Services
 {
@@ -16,38 +17,93 @@ namespace AplikacijaZaTendere_tim3.Services
                 this.tenderManager = tenderManager;
             }
 
-            public void GenerisiIzvjestaj()
+        public string GenerisiDetaljanIzvjestaj(Tender tender)
+        {
+            if (tender == null)
+                throw new ArgumentNullException(nameof(tender));
+
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("╔══════════════════════════════════════════════════════════════╗");
+            sb.AppendLine("║           DETALJAN IZVJEŠTAJ O TENDERU                      ║");
+            sb.AppendLine("╚══════════════════════════════════════════════════════════════╝");
+            sb.AppendLine();
+
+            sb.AppendLine($"ID tendera: {tender.Id}");
+            sb.AppendLine($"Naziv: {tender.Naziv}");
+            sb.AppendLine($"Opis: {tender.Opis}");
+            sb.AppendLine($"Kategorija: {tender.Kategorija}");
+            sb.AppendLine($"Procijenjena vrijednost: {tender.ProcijenjenaVrijednost:C}");
+            sb.AppendLine($"Datum objave: {tender.DatumObjave:dd.MM.yyyy}");
+            sb.AppendLine($"Rok za prijavu: {tender.RokPrijave:dd.MM.yyyy}");
+            sb.AppendLine($"Datum završetka: {tender.DatumZavrsetka:dd.MM.yyyy}");
+            sb.AppendLine();
+
+            // =========================
+            // GRANANJA – STATUS
+            // =========================
+            if (tender.Status == "Otvoren")
             {
-                var tenders = tenderManager.PretraziTenderPoNazivu(""); // Dohvati sve tendere
-
-                if (tenders == null || !tenders.Any())
-                {
-                    Console.WriteLine("Nema dostupnih tendera za izvještaj.");
-                    return;
-                }
-
-                int brojOtvorenih = tenders.Count(t => t.RokPrijave >= DateTime.Now);
-                int brojZatvorenih = tenders.Count(t => t.RokPrijave < DateTime.Now);
-
-                decimal prosjecnaVrijednost = tenders.Any() ? tenders.Average(t => t.ProcijenjenaVrijednost) : 0;
-
-                Console.WriteLine("=== Izvještaj o tenderima ===");
-                Console.WriteLine($"Ukupan broj tendera: {tenders.Count}");
-                Console.WriteLine($"Broj otvorenih tendera: {brojOtvorenih}");
-                Console.WriteLine($"Broj zatvorenih tendera: {brojZatvorenih}");
-                Console.WriteLine($"Prosječna procijenjena vrijednost tendera: {prosjecnaVrijednost:C}");
-
-                // Najveće vrijednosti po kategorijama
-                var kategorije = tenders.GroupBy(t => t.Kategorija)
-                                        .Select(g => new { Kategorija = g.Key, Prosjek = g.Average(t => t.ProcijenjenaVrijednost) });
-
-                Console.WriteLine("Prosječna vrijednost tendera po kategorijama:");
-                foreach (var k in kategorije)
-                {
-                    Console.WriteLine($"Kategorija: {k.Kategorija}, Prosjek: {k.Prosjek:C}");
-                }
-
-                Console.WriteLine("=============================");
+                if (tender.RokPrijave >= DateTime.Now)
+                    sb.AppendLine("Status: Otvoren ⏳ (prijave u toku)");
+                else
+                    sb.AppendLine("Status: Otvoren ⚠ (rok istekao, ali nije zatvoren)");
             }
+            else if (tender.Status == "Zatvoren")
+            {
+                sb.AppendLine("Status: Zatvoren 🔒");
+            }
+            else
+            {
+                sb.AppendLine($"Status: {tender.Status}");
+            }
+
+            sb.AppendLine();
+
+            // =========================
+            // GRANANJA – VRIJEDNOST
+            // =========================
+            sb.AppendLine("ANALIZA VRIJEDNOSTI:");
+
+            if (tender.ProcijenjenaVrijednost < 10000)
+            {
+                sb.AppendLine(" - Vrijednost tendera: NISKA 💰");
+            }
+            else if (tender.ProcijenjenaVrijednost < 50000)
+            {
+                sb.AppendLine(" - Vrijednost tendera: SREDNJA 💰💰");
+            }
+            else
+            {
+                sb.AppendLine(" - Vrijednost tendera: VISOKA 💰💰💰");
+            }
+
+            sb.AppendLine();
+
+            // =========================
+            // GRANANJA – VREMENSKA ANALIZA
+            // =========================
+            int danaTrajanja = (tender.RokPrijave - tender.DatumObjave).Days;
+
+            sb.AppendLine("VREMENSKA ANALIZA:");
+
+            if (danaTrajanja < 7)
+            {
+                sb.AppendLine($" - Kratak rok prijave ({danaTrajanja} dana)");
+            }
+            else if (danaTrajanja <= 30)
+            {
+                sb.AppendLine($" - Standardan rok prijave ({danaTrajanja} dana)");
+            }
+            else
+            {
+                sb.AppendLine($" - Dug rok prijave ({danaTrajanja} dana)");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("══════════════════════════════════════════════════════════════");
+
+            return sb.ToString();
         }
+    }
     }
