@@ -251,5 +251,61 @@ namespace AplikacijaZaTendere_tim3.Tests
             tenderManager.EvaluirajTendereIPonude(ponudaManager);
             // Ručna provjera: "Najbolja ponuda: Firma I, Iznos: 7000"
         }
+
+        [Test]
+        public void EvaluirajTendere_PerformanceTest()
+        {
+            // Priprema velikog broja podataka
+            for (int i = 0; i < 100; i++)
+            {
+                tenderManager.DodajTender(new Tender
+                {
+                    Id = i,
+                    Naziv = $"Tender {i}",
+                    DatumObjave = DateTime.Now.AddDays(-10),
+                    RokPrijave = DateTime.Now.AddDays(-5),
+                    DatumZavrsetka = DateTime.Now.AddDays(5),
+                    ProcijenjenaVrijednost = 10000
+                });
+
+                ponudaManager.DodajPonudu(
+                    new Ponuda
+                    {
+                        TenderId = i,
+                        Ponudjac = $"Firma {i}",
+                        Iznos = 5000 + i,
+                        DatumPredaje = DateTime.Now.AddDays(-6)
+                    },
+                    tenderManager
+                );
+            }
+
+            int brojIzvrsavanja = 10000;
+
+            // MJERENJE MEMORIJE PRIJE
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+
+            long memorijaPrije = GC.GetTotalMemory(true);
+
+            // MJERENJE VREMENA
+            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+            for (int i = 0; i < brojIzvrsavanja; i++)
+            {
+                tenderManager.EvaluirajTendereIPonude(ponudaManager);
+            }
+
+            stopwatch.Stop();
+
+            long memorijaPoslije = GC.GetTotalMemory(true);
+
+            TestContext.WriteLine($"Broj izvršavanja: {brojIzvrsavanja}");
+            TestContext.WriteLine($"Vrijeme izvršavanja: {stopwatch.ElapsedMilliseconds} ms");
+            TestContext.WriteLine($"Alocirana memorija: {memorijaPoslije - memorijaPrije} bajta");
+
+        }
+
     }
 }

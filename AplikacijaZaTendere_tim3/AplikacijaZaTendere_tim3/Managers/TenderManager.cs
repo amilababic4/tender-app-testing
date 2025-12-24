@@ -272,62 +272,52 @@ namespace AplikacijaZaTendere_tim3
         {
             Console.WriteLine("=== Evaluacija tendera i ponuda ===");
 
-            if (tenders == null || !tenders.Any())
+            if (tenders == null || tenders.Count == 0)
             {
                 Console.WriteLine("Nema dostupnih tendera za evaluaciju.");
                 return;
             }
+
+            var trenutnoVrijeme = DateTime.Now;
 
             foreach (var tender in tenders)
             {
                 Console.WriteLine($"\nTender: {tender.Naziv} (ID: {tender.Id})");
 
                 var ponude = ponudaManager.PregledPonudaZaTender(tender.Id);
-
-                if (ponude == null || !ponude.Any())
+                if (ponude == null || ponude.Count == 0)
                 {
                     Console.WriteLine("Nema ponuda za ovaj tender.");
                     continue;
                 }
 
-                // Filtriranje aktivnih tendera
-                if (DateTime.Now < tender.DatumObjave)
+                if (trenutnoVrijeme < tender.DatumObjave)
                 {
                     Console.WriteLine("Tender još nije aktivan.");
                     continue;
                 }
-                else if (DateTime.Now > tender.DatumZavrsetka)
-                {
-                    Console.WriteLine("Tender je završen — počinje analiza ponuda...");
-                }
-                else if (DateTime.Now > tender.RokPrijave && DateTime.Now <= tender.DatumZavrsetka)
-                {
-                    Console.WriteLine("Rok za prijave je istekao, tender u fazi evaluacije.");
-                }
-                else
+
+                if (trenutnoVrijeme <= tender.RokPrijave)
                 {
                     Console.WriteLine("Tender je trenutno otvoren za prijave.");
                     continue;
                 }
 
-                // Odabir najbolje ponude
-                var najnizaPonuda = ponude.OrderBy(p => p.Iznos).FirstOrDefault();
+                Console.WriteLine("Tender je u fazi evaluacije.");
 
-                if (najnizaPonuda != null)
+                // Pronalaženje najniže ponude (O(n))
+                Ponuda najnizaPonuda = null;
+                foreach (var p in ponude)
                 {
-                    if (najnizaPonuda.Iznos < 0)
-                        Console.WriteLine("Upozorenje: Ponuda ima negativan iznos!");
-                    else if (najnizaPonuda.Iznos == 0)
-                        Console.WriteLine("Ponuda sa nulom iznosa nije validna!");
-                    else if (najnizaPonuda.Iznos > tender.ProcijenjenaVrijednost)
-                        Console.WriteLine($"Ponuda {najnizaPonuda.Ponudjac} premašuje vrijednost tendera ({tender.ProcijenjenaVrijednost:C}).");
-                    else if (najnizaPonuda.Iznos < tender.ProcijenjenaVrijednost / 10)
-                        Console.WriteLine($"Ponuda {najnizaPonuda.Ponudjac} je sumnjivo niska!");
-                    else
-                        Console.WriteLine($"Najbolja ponuda: {najnizaPonuda.Ponudjac}, Iznos: {najnizaPonuda.Iznos:C}");
+                    if (najnizaPonuda == null || p.Iznos < najnizaPonuda.Iznos)
+                        najnizaPonuda = p;
                 }
 
-                // Analiza svih ponuda
+                if (najnizaPonuda != null && najnizaPonuda.Iznos > 0)
+                {
+                    Console.WriteLine($"Najbolja ponuda: {najnizaPonuda.Ponudjac}, Iznos: {najnizaPonuda.Iznos:C}");
+                }
+
                 foreach (var p in ponude)
                 {
                     if (p.Iznos <= 0)
@@ -336,7 +326,7 @@ namespace AplikacijaZaTendere_tim3
                         Console.WriteLine($"Ponuda {p.Ponudjac} je predana nakon roka!");
                     else if (p.Iznos > tender.ProcijenjenaVrijednost)
                         Console.WriteLine($"Ponuda {p.Ponudjac} premašuje budžet tendera.");
-                    else if (p.Iznos == najnizaPonuda?.Iznos)
+                    else if (p.Iznos == najnizaPonuda.Iznos)
                         Console.WriteLine($"{p.Ponudjac} ima najbolju ponudu!");
                     else
                         Console.WriteLine($"Ponuda {p.Ponudjac} je validna ali nije najpovoljnija.");
@@ -347,6 +337,7 @@ namespace AplikacijaZaTendere_tim3
 
             Console.WriteLine("\nEvaluacija završena.");
         }
+
 
         //dodano za tdd
         public void ZatvoriTender(int tenderId, PonudaManager ponudaManager)
