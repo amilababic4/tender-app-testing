@@ -1,15 +1,17 @@
 ﻿using System;
 using System.Linq;
-using Xunit;
+using NUnit.Framework;
 using AplikacijaZaTendere_tim3.Managers;
 using AplikacijaZaTendere_tim3.Models;
 using AplikacijaZaTendere_tim3.Tests.Helpers;
 
 namespace AplikacijaZaTendere_tim3.Tests
 {
+    [TestFixture]
     public class TenderManagerCloseTenderTests
     {
-        [Fact(DisplayName = "ZatvoriTender_HappyPath_ClosesTender")]
+        [Test]
+        [TestCase(TestName = "ZatvoriTender_HappyPath_ClosesTender")]
         public void ZatvoriTender_HappyPath_ClosesTender()
         {
             // Arrange
@@ -34,22 +36,22 @@ namespace AplikacijaZaTendere_tim3.Tests
 
             // Assert
             var found = tm.NadjiTenderPoId(1);
-            Assert.Equal("Zatvoren", found.Status);
+            Assert.AreEqual("Zatvoren", found.Status);
         }
 
-
-        [Fact(DisplayName = "ZatvoriTender_Throws_WhenTenderNotFound")]
+        [Test]
+        [TestCase(TestName = "ZatvoriTender_Throws_WhenTenderNotFound")]
         public void ZatvoriTender_Throws_WhenTenderNotFound()
         {
             var tm = new TenderManager();
             var pm = new PonudaManager();
 
             var ex = Assert.Throws<Exception>(() => tm.ZatvoriTender(99, pm));
-            Assert.Equal("Tender ne postoji", ex.Message);
+            Assert.AreEqual("Tender ne postoji", ex.Message);
         }
 
-
-        [Fact(DisplayName = "ZatvoriTender_RemovesLateOffers")]
+        [Test]
+        [TestCase(TestName = "ZatvoriTender_RemovesLateOffers")]
         public void ZatvoriTender_RemovesLateOffers()
         {
             var tm = new TenderManager();
@@ -91,12 +93,12 @@ namespace AplikacijaZaTendere_tim3.Tests
 
             // Assert — samo prva ponuda ostaje
             var offers = pm.PregledPonudaZaTender(2);
-            Assert.Single(offers);
-            Assert.Equal(10, offers[0].Id);
+            Assert.That(offers, Has.Exactly(1).Items);
+            Assert.AreEqual(10, offers[0].Id);
         }
 
-
-        [Fact(DisplayName = "ZatvoriTender_Throws_WhenAlreadyClosed")]
+        [Test]
+        [TestCase(TestName = "ZatvoriTender_Throws_WhenAlreadyClosed")]
         public void ZatvoriTender_Throws_WhenAlreadyClosed()
         {
             var tm = new TenderManager();
@@ -117,7 +119,7 @@ namespace AplikacijaZaTendere_tim3.Tests
             ReflectionHelpers.AddTenderToManager(tm, tender);
 
             var ex = Assert.Throws<Exception>(() => tm.ZatvoriTender(3, pm));
-            Assert.Equal("Tender je već zatvoren", ex.Message);
+            Assert.AreEqual("Tender je već zatvoren", ex.Message);
         }
     }
 }

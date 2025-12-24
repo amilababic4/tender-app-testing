@@ -368,6 +368,12 @@ namespace AplikacijaZaTendere_tim3
             tender.Status = "Zatvoren";
         }
 
+        //za whitebox dodano
+        public void DodajTender(Tender t)
+{
+    tenders.Add(t);
+}
+
 
 
 

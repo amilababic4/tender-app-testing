@@ -5,12 +5,16 @@ using AplikacijaZaTendere_tim3.Models;
 using AplikacijaZaTendere_tim3.Managers;
 using AplikacijaZaTendere_tim3.Services;
 
+
 namespace AplikacijaZaTendere_tim3
 {
     class Program
     {
         static void Main(string[] args)
         {
+
+            AplikacijaZaTendere_tim3.WhiteBoxTest_NaprednaPretraga.PokreniSveTestove();
+            return;
             // Inicijalizacija managera i servisa
             TenderManager tenderManager = new TenderManager();
             PonudaManager ponudaManager = new PonudaManager();

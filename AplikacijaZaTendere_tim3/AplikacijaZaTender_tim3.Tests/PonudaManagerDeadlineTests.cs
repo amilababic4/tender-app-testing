@@ -1,14 +1,15 @@
 ﻿using System;
-using Xunit;
+using NUnit.Framework;
 using AplikacijaZaTendere_tim3.Managers;
 using AplikacijaZaTendere_tim3.Models;
 using AplikacijaZaTendere_tim3.Tests.Helpers;
 
 namespace AplikacijaZaTendere_tim3.Tests
 {
+    [TestFixture]
     public class PonudaManagerDeadlineTests
     {
-        [Fact(DisplayName = "DodajPonudu_Throws_WhenAfterDeadline")]
+        [Test]
         public void DodajPonudu_Throws_WhenAfterDeadline()
         {
             var pm = new PonudaManager();
@@ -33,15 +34,14 @@ namespace AplikacijaZaTendere_tim3.Tests
                 TenderId = 100,
                 Ponudjac = "Firma",
                 Iznos = 500,
-                DatumPredaje = DateTime.Now // poslije roka
+                DatumPredaje = DateTime.Now
             };
 
             var ex = Assert.Throws<Exception>(() => pm.DodajPonudu(ponuda, tm));
-            Assert.Equal("Ponuda predana nakon isteka roka", ex.Message);
+            Assert.That(ex!.Message, Is.EqualTo("Ponuda predana nakon isteka roka"));
         }
 
-
-        [Fact(DisplayName = "DodajPonudu_Throws_WhenTenderIsClosed")]
+        [Test]
         public void DodajPonudu_Throws_WhenTenderIsClosed()
         {
             var pm = new PonudaManager();
@@ -71,11 +71,10 @@ namespace AplikacijaZaTendere_tim3.Tests
             };
 
             var ex = Assert.Throws<Exception>(() => pm.DodajPonudu(ponuda, tm));
-            Assert.Equal("Tender je zatvoren – prijave nisu moguće", ex.Message);
+            Assert.That(ex!.Message, Is.EqualTo("Tender je zatvoren – prijave nisu moguće"));
         }
 
-
-        [Fact(DisplayName = "DodajPonudu_HappyPath_WhenBeforeDeadline")]
+        [Test]
         public void DodajPonudu_HappyPath_WhenBeforeDeadline()
         {
             var pm = new PonudaManager();
@@ -107,7 +106,7 @@ namespace AplikacijaZaTendere_tim3.Tests
             pm.DodajPonudu(ponuda, tm);
 
             var list = pm.PregledPonudaZaTender(300);
-            Assert.Single(list);
+            Assert.That(list.Count, Is.EqualTo(1));
         }
     }
 }

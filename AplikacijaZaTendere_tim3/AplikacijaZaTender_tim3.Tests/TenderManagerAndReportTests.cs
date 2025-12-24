@@ -1,85 +1,159 @@
-﻿using System;
-using System.IO;
-using System.Linq;
+﻿using AplikacijaZaTendere_tim3;
 using AplikacijaZaTendere_tim3.Managers;
 using AplikacijaZaTendere_tim3.Models;
 using AplikacijaZaTendere_tim3.Services;
-using AplikacijaZaTendere_tim3.Tests.Helpers;
-using Xunit;
-using AplikacijaZaTendere_tim3;
+using NUnit.Framework;
+using System;
 
-namespace AplikacijaZaTendere.Tests
+namespace AplikacijaZaTender_tim3.Tests
 {
-    public class TenderManagerAndReportTests
+    [TestFixture]
+    public class GenerisiDetaljanIzvjestajTests
     {
-        [Fact(DisplayName = "NadjiTenderPoId_ReturnsTender_WhenExists")]
-        public void NadjiTenderPoId_ReturnsTender_WhenExists()
+        private IzvjestajService _izvjestajService;
+
+        [SetUp]
+        public void SetUp()
         {
-            // Arrange
+            // IzvjestajService prima TenderManager u konstruktoru
             var tm = new TenderManager();
-            var tender = new Tender { Id = 500, Naziv = "Tnaz", ProcijenjenaVrijednost = 1000, DatumObjave = DateTime.Now, RokPrijave = DateTime.Now.AddDays(3), DatumZavrsetka = DateTime.Now.AddDays(10), Kategorija = "K" };
-            ReflectionHelpers.AddTenderToManager(tm, tender);
-
-            // Act
-            var found = tm.NadjiTenderPoId(500);
-
-            // Assert
-            Assert.NotNull(found);
-            Assert.Equal("Tnaz", found.Naziv);
+            _izvjestajService = new IzvjestajService(tm);
         }
 
-        [Fact(DisplayName = "PretraziTenderPoNazivu_ReturnsMatches_CaseInsensitive")]
-        public void PretraziTenderPoNazivu_ReturnsMatches_CaseInsensitive()
+        [Test]
+        public void GenerisiDetaljanIzvjestaj_ThrowsException_WhenTenderIsNull()
         {
-            // Arrange
-            var tm = new TenderManager();
-            ReflectionHelpers.AddTenderToManager(tm, new Tender { Id = 600, Naziv = "Projekt ABC", ProcijenjenaVrijednost = 100, DatumObjave = DateTime.Now, RokPrijave = DateTime.Now, DatumZavrsetka = DateTime.Now.AddDays(1), Kategorija = "K" });
-
-            // Act
-            var result = tm.PretraziTenderPoNazivu("projekt");
-
-            // Assert
-            Assert.Single(result);
+            Assert.Throws<ArgumentNullException>(() =>
+                _izvjestajService.GenerisiDetaljanIzvjestaj(null)
+            );
         }
 
-        [Fact(DisplayName = "GenerisiIzvjestaj_PrintsSummary_WhenTendersExist")]
-        public void GenerisiIzvjestaj_PrintsSummary_WhenTendersExist()
+        [Test]
+        public void GenerisiDetaljanIzvjestaj_IncludesBasicTenderData()
         {
-            // Arrange
-            var tm = new TenderManager();
-            ReflectionHelpers.AddTenderToManager(tm, new Tender { Id = 700, Naziv = "T1", ProcijenjenaVrijednost = 1000, DatumObjave = DateTime.Now.AddDays(-2), RokPrijave = DateTime.Now.AddDays(1), DatumZavrsetka = DateTime.Now.AddDays(5), Kategorija = "A" });
-            ReflectionHelpers.AddTenderToManager(tm, new Tender { Id = 701, Naziv = "T2", ProcijenjenaVrijednost = 5000, DatumObjave = DateTime.Now.AddDays(-10), RokPrijave = DateTime.Now.AddDays(-1), DatumZavrsetka = DateTime.Now.AddDays(1), Kategorija = "B" });
+            var tender = new Tender
+            {
+                Id = 1,
+                Naziv = "Test tender",
+                Opis = "Opis testa",
+                Kategorija = "IT",
+                ProcijenjenaVrijednost = 8000,
+                DatumObjave = new DateTime(2025, 1, 1),
+                RokPrijave = new DateTime(2025, 1, 10),
+                DatumZavrsetka = new DateTime(2025, 1, 20),
+                Status = "Otvoren"
+            };
 
-            var svc = new IzvjestajService(tm);
+            var result = _izvjestajService.GenerisiDetaljanIzvjestaj(tender);
 
-            var sw = new StringWriter();
-            Console.SetOut(sw);
-
-            // Act
-            svc.GenerisiIzvjestaj();
-            var output = sw.ToString();
-
-            // Assert - provjeri da su neki ključni dijelovi u outputu
-            Assert.Contains("=== Izvještaj o tenderima ===", output);
-            Assert.Contains("Ukupan broj tendera: 2", output);
-            Assert.Contains("Prosječna procijenjena vrijednost", output);
+            Assert.That(result, Does.Contain("DETALJAN IZVJEŠTAJ O TENDERU"));
+            Assert.That(result, Does.Contain("ID tendera: 1"));
+            Assert.That(result, Does.Contain("Naziv: Test tender"));
+            Assert.That(result, Does.Contain("Opis: Opis testa"));
+            Assert.That(result, Does.Contain("Kategorija: IT"));
         }
 
-        [Fact(DisplayName = "GenerisiIzvjestaj_PrintsMessage_WhenNoTendersExist")]
-        public void GenerisiIzvjestaj_PrintsMessage_WhenNoTendersExist()
+        [Test]
+        public void GenerisiDetaljanIzvjestaj_StatusOtvoren_PrijaveUToku()
         {
-            var tm = new TenderManager(); // prazna lista tendera
-            var svc = new IzvjestajService(tm);
+            var tender = new Tender
+            {
+                Id = 2,
+                Naziv = "Otvoren tender",
+                Status = "Otvoren",
+                ProcijenjenaVrijednost = 9000,
+                DatumObjave = DateTime.Now.AddDays(-2),
+                RokPrijave = DateTime.Now.AddDays(5),
+                DatumZavrsetka = DateTime.Now.AddDays(10)
+            };
 
-            var sw = new StringWriter();
-            Console.SetOut(sw);
+            var result = _izvjestajService.GenerisiDetaljanIzvjestaj(tender);
 
-            svc.GenerisiIzvjestaj(); // sada se izvršava if(tenders == null || !tenders.Any())
-            var output = sw.ToString();
-
-            Assert.Contains("Nema dostupnih tendera za izvještaj", output);
+            Assert.That(result, Does.Contain("Status: Otvoren ⏳"));
         }
 
+        [Test]
+        public void GenerisiDetaljanIzvjestaj_StatusOtvoren_RokIstekao()
+        {
+            var tender = new Tender
+            {
+                Id = 3,
+                Naziv = "Otvoren ali istekao",
+                Status = "Otvoren",
+                ProcijenjenaVrijednost = 9000,
+                DatumObjave = DateTime.Now.AddDays(-10),
+                RokPrijave = DateTime.Now.AddDays(-1),
+                DatumZavrsetka = DateTime.Now.AddDays(5)
+            };
 
+            var result = _izvjestajService.GenerisiDetaljanIzvjestaj(tender);
+
+            Assert.That(result, Does.Contain("rok istekao"));
+        }
+
+        [Test]
+        public void GenerisiDetaljanIzvjestaj_StatusZatvoren()
+        {
+            var tender = new Tender
+            {
+                Id = 4,
+                Naziv = "Zatvoren tender",
+                Status = "Zatvoren",
+                ProcijenjenaVrijednost = 15000,
+                DatumObjave = DateTime.Now.AddDays(-20),
+                RokPrijave = DateTime.Now.AddDays(-10),
+                DatumZavrsetka = DateTime.Now.AddDays(-1)
+            };
+
+            var result = _izvjestajService.GenerisiDetaljanIzvjestaj(tender);
+
+            Assert.That(result, Does.Contain("Status: Zatvoren 🔒"));
+        }
+
+        [TestCase(5000, "NISKA")]
+        [TestCase(20000, "SREDNJA")]
+        [TestCase(100000, "VISOKA")]
+        public void GenerisiDetaljanIzvjestaj_AnalizaVrijednosti(
+            decimal vrijednost,
+            string ocekivaniTekst)
+        {
+            var tender = new Tender
+            {
+                Id = 5,
+                Naziv = "Vrijednosni test",
+                Status = "Otvoren",
+                ProcijenjenaVrijednost = vrijednost,
+                DatumObjave = DateTime.Now,
+                RokPrijave = DateTime.Now.AddDays(10),
+                DatumZavrsetka = DateTime.Now.AddDays(20)
+            };
+
+            var result = _izvjestajService.GenerisiDetaljanIzvjestaj(tender);
+
+            Assert.That(result, Does.Contain(ocekivaniTekst));
+        }
+
+        [TestCase(3, "Kratak")]
+        [TestCase(14, "Standardan")]
+        [TestCase(60, "Dug")]
+        public void GenerisiDetaljanIzvjestaj_VremenskaAnaliza(
+            int trajanjeUDanima,
+            string ocekivaniOpis)
+        {
+            var tender = new Tender
+            {
+                Id = 6,
+                Naziv = "Rok test",
+                Status = "Otvoren",
+                ProcijenjenaVrijednost = 12000,
+                DatumObjave = DateTime.Now,
+                RokPrijave = DateTime.Now.AddDays(trajanjeUDanima),
+                DatumZavrsetka = DateTime.Now.AddDays(trajanjeUDanima + 5)
+            };
+
+            var result = _izvjestajService.GenerisiDetaljanIzvjestaj(tender);
+
+            Assert.That(result, Does.Contain(ocekivaniOpis));
+        }
     }
 }

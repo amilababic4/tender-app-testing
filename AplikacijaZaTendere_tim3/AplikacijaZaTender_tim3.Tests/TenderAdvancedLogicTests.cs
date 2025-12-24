@@ -4,13 +4,15 @@ using System.Linq;
 using AplikacijaZaTendere_tim3.Managers;
 using AplikacijaZaTendere_tim3.Models;
 using AplikacijaZaTendere_tim3.Tests.Helpers;
-using Xunit;
+using NUnit.Framework;
 
 namespace AplikacijaZaTendere_tim3.Tests
 {
+    [TestFixture]
     public class TenderAdvancedLogicTests
     {
-        [Fact(DisplayName = "NaprednaPretraga_FiltersAndSorts_ByMultipleCriteria")]
+        [Test]
+        [TestCase(TestName = "NaprednaPretraga_FiltersAndSorts_ByMultipleCriteria")]
         public void NaprednaPretraga_FiltersAndSorts_ByMultipleCriteria()
         {
             // Arrange
@@ -64,15 +66,18 @@ namespace AplikacijaZaTendere_tim3.Tests
             );
 
             // Assert
-            Assert.True(result.All(t => t.Kategorija == "Gradnja"));
-            Assert.True(result.All(t => t.ProcijenjenaVrijednost <= 6000));
-            Assert.Equal(result.OrderByDescending(t => t.ProcijenjenaVrijednost).Select(x => x.Id), result.Select(x => x.Id));
+            Assert.IsTrue(result.All(t => t.Kategorija == "Gradnja"));
+            Assert.IsTrue(result.All(t => t.ProcijenjenaVrijednost <= 6000));
+            Assert.AreEqual(
+                result.OrderByDescending(t => t.ProcijenjenaVrijednost).Select(x => x.Id),
+                result.Select(x => x.Id)
+            );
         }
 
-        [Fact(DisplayName = "EvaluirajTendereIPonude_PrintsExpectedMessages_ForVariousStates")]
+        [Test]
+        [TestCase(TestName = "EvaluirajTendereIPonude_PrintsExpectedMessages_ForVariousStates")]
         public void EvaluirajTendereIPonude_PrintsExpectedMessages_ForVariousStates()
         {
-            // Arrange
             var tm = new TenderManager();
             var pm = new PonudaManager();
 
@@ -88,7 +93,6 @@ namespace AplikacijaZaTendere_tim3.Tests
             };
             ReflectionHelpers.AddTenderToManager(tm, tenderZavrsen);
 
-            // ponude za tender: jedna validna, jedna poslije roka
             ReflectionHelpers.AddPonudaToManager(pm, new Ponuda
             {
                 Id = 1,
@@ -109,18 +113,17 @@ namespace AplikacijaZaTendere_tim3.Tests
             var sw = new StringWriter();
             Console.SetOut(sw);
 
-            // Act
             tm.EvaluirajTendereIPonude(pm);
             var output = sw.ToString();
 
-            // Assert
-            Assert.Contains("Tender je završen", output);
-            Assert.Contains("Najbolja ponuda: FirmaX", output);
-            Assert.Contains("premašuje budžet tendera", output);
-            Assert.Contains("Evaluacija završena", output);
+            Assert.That(output, Does.Contain("Tender je završen"));
+            Assert.That(output, Does.Contain("Najbolja ponuda: FirmaX"));
+            Assert.That(output, Does.Contain("premašuje budžet tendera"));
+            Assert.That(output, Does.Contain("Evaluacija završena"));
         }
 
-        [Fact(DisplayName = "EvaluirajTendereIPonude_OpensTender_NotFinished")]
+        [Test]
+        [TestCase(TestName = "EvaluirajTendereIPonude_OpensTender_NotFinished")]
         public void EvaluirajTendereIPonude_OpensTender_NotFinished()
         {
             var tm = new TenderManager();
@@ -144,10 +147,11 @@ namespace AplikacijaZaTendere_tim3.Tests
             tm.EvaluirajTendereIPonude(pm);
             var output = sw.ToString();
 
-            Assert.Contains("Tender još nije završen", output, StringComparison.OrdinalIgnoreCase);
+            Assert.That(output, Does.Contain("Tender još nije završen").IgnoreCase);
         }
 
-        [Fact(DisplayName = "EvaluirajTendereIPonude_NoOffers")]
+        [Test]
+        [TestCase(TestName = "EvaluirajTendereIPonude_NoOffers")]
         public void EvaluirajTendereIPonude_NoOffers()
         {
             var tm = new TenderManager();
@@ -171,11 +175,11 @@ namespace AplikacijaZaTendere_tim3.Tests
             tm.EvaluirajTendereIPonude(pm);
             var output = sw.ToString();
 
-            Assert.Contains("Nema ponuda za tender", output, StringComparison.OrdinalIgnoreCase);
+            Assert.That(output, Does.Contain("Nema ponuda za tender").IgnoreCase);
         }
 
-
-        [Fact(DisplayName = "EvaluirajTendereIPonude_AllOffersInvalid")]
+        [Test]
+        [TestCase(TestName = "EvaluirajTendereIPonude_AllOffersInvalid")]
         public void EvaluirajTendereIPonude_AllOffersInvalid()
         {
             var tm = new TenderManager();
@@ -193,14 +197,13 @@ namespace AplikacijaZaTendere_tim3.Tests
             };
             ReflectionHelpers.AddTenderToManager(tm, tender);
 
-            // sve ponude poslije roka
             ReflectionHelpers.AddPonudaToManager(pm, new Ponuda
             {
                 Id = 1,
                 TenderId = 40,
                 Ponudjac = "FirmaX",
                 Iznos = 1500,
-                DatumPredaje = DateTime.Now.AddDays(-2) // nakon roka prijave
+                DatumPredaje = DateTime.Now.AddDays(-2)
             });
             ReflectionHelpers.AddPonudaToManager(pm, new Ponuda
             {
@@ -217,11 +220,11 @@ namespace AplikacijaZaTendere_tim3.Tests
             tm.EvaluirajTendereIPonude(pm);
             var output = sw.ToString();
 
-            Assert.Contains("Sve ponude za tender su nevažeće", output, StringComparison.OrdinalIgnoreCase);
+            Assert.That(output, Does.Contain("Sve ponude za tender su nevažeće").IgnoreCase);
         }
 
-
-        [Fact(DisplayName = "EvaluirajTendereIPonude_MultipleValidOffers")]
+        [Test]
+        [TestCase(TestName = "EvaluirajTendereIPonude_MultipleValidOffers")]
         public void EvaluirajTendereIPonude_MultipleValidOffers()
         {
             var tm = new TenderManager();
@@ -262,9 +265,7 @@ namespace AplikacijaZaTendere_tim3.Tests
             tm.EvaluirajTendereIPonude(pm);
             var output = sw.ToString();
 
-            Assert.Contains("Najbolja ponuda: FirmaB", output);
+            Assert.That(output, Does.Contain("Najbolja ponuda: FirmaB"));
         }
-
-
     }
 }
