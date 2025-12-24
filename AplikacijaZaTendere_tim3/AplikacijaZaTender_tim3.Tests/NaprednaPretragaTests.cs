@@ -187,5 +187,57 @@ namespace AplikacijaZaTendere_tim3.Tests
             Assert.That(rezultat.Count, Is.EqualTo(0));
         }
 
+        [Test]
+        public void NaprednaPretraga_PerformanceTest()
+        {
+            // PRIPREMA VELIKE KOLIČINE PODATAKA
+            for (int i = 0; i < 1000; i++)
+            {
+                manager.DodajTender(new Tender
+                {
+                    Id = i,
+                    Naziv = $"Tender {i}",
+                    Opis = "Test",
+                    Kategorija = (i % 2 == 0) ? "IT" : "Građevina",
+                    DatumObjave = DateTime.Now.AddDays(-20),
+                    RokPrijave = DateTime.Now.AddDays(10),
+                    DatumZavrsetka = DateTime.Now.AddDays(20),
+                    ProcijenjenaVrijednost = 10000 + i
+                });
+            }
+
+            int brojIzvrsavanja = 10000;
+
+            // ČIŠĆENJE MEMORIJE
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+
+            long memorijaPrije = GC.GetTotalMemory(true);
+
+            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+            for (int i = 0; i < brojIzvrsavanja; i++)
+            {
+                manager.NaprednaPretraga(
+                    naziv: "Tender",
+                    kategorija: "IT",
+                    status: "aktivan",
+                    sortirajPo: "vrijednost"
+                );
+            }
+
+            stopwatch.Stop();
+
+            long memorijaPoslije = GC.GetTotalMemory(true);
+
+            TestContext.WriteLine($"Broj izvršavanja: {brojIzvrsavanja}");
+            TestContext.WriteLine($"Vrijeme izvršavanja: {stopwatch.ElapsedMilliseconds} ms");
+            TestContext.WriteLine($"Alocirana memorija: {memorijaPoslije - memorijaPrije} bajta");
+
+            Assert.Pass("Performance test izvršen uspješno.");
+        }
+
+
     }
 }

@@ -11,6 +11,7 @@ namespace AplikacijaZaTendere_tim3
         private List<Tender> tenders = new List<Tender>();
         private int idCounter = 1;
 
+
         private int GenerisiIdTendera()
         {
             return idCounter++;
@@ -227,21 +228,25 @@ namespace AplikacijaZaTendere_tim3
             if (!string.IsNullOrWhiteSpace(status))
             {
                 DateTime sada = DateTime.Now;
+                string statusNorm = status.ToLowerInvariant();
+
                 rezultat = rezultat.Where(t =>
-                    status.Equals("aktivan", StringComparison.OrdinalIgnoreCase) ? t.RokPrijave > sada :
-                    status.Equals("zavrsen", StringComparison.OrdinalIgnoreCase) ? t.DatumZavrsetka < sada :
-                    status.Equals("u toku", StringComparison.OrdinalIgnoreCase) ? (t.DatumObjave <= sada && t.RokPrijave >= sada) :
+                    statusNorm == "aktivan" ? t.RokPrijave > sada :
+                    statusNorm == "zavrsen" ? t.DatumZavrsetka < sada :
+                    statusNorm == "u toku" ? (t.DatumObjave <= sada && t.RokPrijave >= sada) :
                     true);
             }
 
             // Sortiranje po prioritetima
-            rezultat = sortirajPo.ToLower() switch
+            string sortiraj = sortirajPo?.ToLowerInvariant();
+
+            rezultat = sortiraj switch
             {
                 "naziv" => rezultat.OrderBy(t => t.Naziv),
                 "vrijednost" => rezultat.OrderByDescending(t => t.ProcijenjenaVrijednost),
                 "datumobjave" => rezultat.OrderByDescending(t => t.DatumObjave),
                 "rokprijave" => rezultat.OrderBy(t => t.RokPrijave),
-                _ => rezultat.OrderBy(t => t.RokPrijave) 
+                _ => rezultat.OrderBy(t => t.RokPrijave)
             };
 
             return rezultat.ToList();
@@ -291,51 +296,67 @@ namespace AplikacijaZaTendere_tim3
                     continue;
                 }
 
-                if (trenutnoVrijeme < tender.DatumObjave)
-                {
-                    Console.WriteLine("Tender još nije aktivan.");
-                    continue;
-                }
+                IspisiStatusTendera(tender, trenutnoVrijeme);
 
-                if (trenutnoVrijeme <= tender.RokPrijave)
-                {
-                    Console.WriteLine("Tender je trenutno otvoren za prijave.");
-                    continue;
-                }
-
-                Console.WriteLine("Tender je u fazi evaluacije.");
-
-                // Pronalaženje najniže ponude (O(n))
-                Ponuda najnizaPonuda = null;
-                foreach (var p in ponude)
-                {
-                    if (najnizaPonuda == null || p.Iznos < najnizaPonuda.Iznos)
-                        najnizaPonuda = p;
-                }
-
+                Ponuda najnizaPonuda = PronadjiNajnizuPonudu(ponude);
                 if (najnizaPonuda != null && najnizaPonuda.Iznos > 0)
                 {
                     Console.WriteLine($"Najbolja ponuda: {najnizaPonuda.Ponudjac}, Iznos: {najnizaPonuda.Iznos:C}");
                 }
 
-                foreach (var p in ponude)
-                {
-                    if (p.Iznos <= 0)
-                        Console.WriteLine($"Ponuda {p.Ponudjac} ima nevažeći iznos.");
-                    else if (p.DatumPredaje > tender.RokPrijave)
-                        Console.WriteLine($"Ponuda {p.Ponudjac} je predana nakon roka!");
-                    else if (p.Iznos > tender.ProcijenjenaVrijednost)
-                        Console.WriteLine($"Ponuda {p.Ponudjac} premašuje budžet tendera.");
-                    else if (p.Iznos == najnizaPonuda.Iznos)
-                        Console.WriteLine($"{p.Ponudjac} ima najbolju ponudu!");
-                    else
-                        Console.WriteLine($"Ponuda {p.Ponudjac} je validna ali nije najpovoljnija.");
-                }
+                IspisiStatusPonuda(ponude, tender, najnizaPonuda);
 
                 Console.WriteLine("-------------------------------");
             }
 
             Console.WriteLine("\nEvaluacija završena.");
+        }
+
+        // Refaktorisano: izdvojena logika ispisa statusa tendera
+        private void IspisiStatusTendera(Tender tender, DateTime trenutnoVrijeme)
+        {
+            if (trenutnoVrijeme < tender.DatumObjave)
+            {
+                Console.WriteLine("Tender još nije aktivan.");
+            }
+            else if (trenutnoVrijeme <= tender.RokPrijave)
+            {
+                Console.WriteLine("Tender je trenutno otvoren za prijave.");
+            }
+            else
+            {
+                Console.WriteLine("Tender je u fazi evaluacije.");
+            }
+        }
+
+        // Refaktorisano: izdvojena logika pronalaženja najniže ponude
+        private Ponuda PronadjiNajnizuPonudu(List<Ponuda> ponude)
+        {
+            Ponuda najnizaPonuda = null;
+            foreach (var p in ponude)
+            {
+                if (najnizaPonuda == null || p.Iznos < najnizaPonuda.Iznos)
+                    najnizaPonuda = p;
+            }
+            return najnizaPonuda;
+        }
+
+        // Refaktorisano: izdvojena logika ispisa statusa ponuda
+        private void IspisiStatusPonuda(List<Ponuda> ponude, Tender tender, Ponuda najnizaPonuda)
+        {
+            foreach (var p in ponude)
+            {
+                if (p.Iznos <= 0)
+                    Console.WriteLine($"Ponuda {p.Ponudjac} ima nevažeći iznos.");
+                else if (p.DatumPredaje > tender.RokPrijave)
+                    Console.WriteLine($"Ponuda {p.Ponudjac} je predana nakon roka!");
+                else if (p.Iznos > tender.ProcijenjenaVrijednost)
+                    Console.WriteLine($"Ponuda {p.Ponudjac} premašuje budžet tendera.");
+                else if (p.Iznos == najnizaPonuda.Iznos)
+                    Console.WriteLine($"{p.Ponudjac} ima najbolju ponudu!");
+                else
+                    Console.WriteLine($"Ponuda {p.Ponudjac} je validna ali nije najpovoljnija.");
+            }
         }
 
 
